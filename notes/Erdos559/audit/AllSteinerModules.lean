@@ -1,3 +1,4 @@
+import notes.Erdos559.SteinerLayerUniformity
 import notes.Erdos559.SteinerLayerCoupling
 import notes.Erdos559.SteinerUnionRate
 import notes.Erdos559.SteinerRegularityTransfer
@@ -29,3 +30,5 @@ import notes.Erdos559.SteinerConditionalLaw
 #print axioms SteinerLayerCoupling.edge_marginal
 #print axioms SteinerLayerCoupling.marginal_limit
 #print axioms SteinerUnionRate.ratio_limit
+#print axioms SteinerLayerUniformity.failure_mass_le
+#print axioms SteinerLayerUniformity.lemma519

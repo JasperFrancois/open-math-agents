@@ -17,3 +17,5 @@
 'SteinerLayerCoupling.edge_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerLayerCoupling.marginal_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerUnionRate.ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerLayerUniformity.failure_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerLayerUniformity.lemma519' depends on axioms: [propext, Classical.choice, Quot.sound]
