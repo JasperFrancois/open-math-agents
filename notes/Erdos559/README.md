@@ -13,6 +13,7 @@ These modules formalize parts of Draganić and Petrova’s proof of the size-Ram
 | Lemma 5.13 | `SteinerDegreeConcentration` proves the exact binomial degree law, a codegree bound of one and simultaneous concentration. `SteinerMatchingExtraction` extracts almost-perfect block matchings. `SteinerMatchingVerified.lemma513` imports the checked Erdős 19 colouring theorem and proves that the failure probability tends to zero at the density `p = n^(δ−1/2)`, for every fixed positive matching tolerance and `0 < δ < 1/2`. |
 | First-stage selection | `SteinerConditioning`, `SteinerConditionalLaw` and `SteinerBaseSelection` normalize the conditional graph distribution and use finite averaging to obtain one base outcome satisfying several requirements at once. |
 | Lemma 5.15 | `SteinerHostBudget` counts the edges of the actual union of the base graph and the embedded, blown-up graph cubes. `SteinerRandomHostBudget` gives failure probability at most `1/n` for all sufficiently large `n`, conditional on the paper’s first-stage edge and layer-count hypotheses. |
+| Lemmas 5.17 and 5.18 | `SteinerLayerCoupling` couples the thinned bipartite layers with an independent-edge graph on the same vertex set. For `z` layers and thinning rate `q`, the ambient graph has edge probability `1−(1−q)^z`. Each thinned outcome is a subgraph. Within an active block pair an edge survives with probability `q/p`, tending to `1/C²` as `q` tends to zero. `SteinerUnionRate` justifies the approximation by `zq` when `zq` tends to zero. |
 
 The full Erdős 559 theorem still requires the sparse regularity partition and the monochromatic embedding arguments. The bounded-rank, pairwise-linear case of the edge-colouring input has been discharged by importing the accepted Erdős 19 proof from this project. The original attribution is preserved in that source.
 
@@ -29,7 +30,8 @@ for module in SteinerUpperUniform SteinerSampling SteinerEquipartition \
   SteinerDenseRegularCollection SteinerHostBudget SteinerRandomHostBudget \
   SteinerDegreeConcentration SteinerConditioning SteinerConditionalLaw \
   SteinerBaseSelection SteinerMatchingExtraction \
-  SteinerSubcutTransfer SteinerAdditivePair SteinerThinningRates SteinerRegularityTransfer
+  SteinerSubcutTransfer SteinerAdditivePair SteinerThinningRates SteinerRegularityTransfer \
+  SteinerMultipleExposure SteinerUnionRate SteinerBipartiteCells SteinerLayerThinning SteinerLayerCoupling
 do
   lake env lean --root="$NOTES_ROOT" \
     -o "$NOTES_OUT/notes/Erdos559/$module.olean" \

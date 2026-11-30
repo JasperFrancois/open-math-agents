@@ -12,3 +12,8 @@
 'SteinerRandomHostBudget.conditional_failure_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerRegularityTransfer.finite_family' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerRegularityTransfer.lemma510' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerLayerCoupling.coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerLayerCoupling.graphs_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerLayerCoupling.edge_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerLayerCoupling.marginal_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerUnionRate.ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,3 +1,5 @@
+import notes.Erdos559.SteinerLayerCoupling
+import notes.Erdos559.SteinerUnionRate
 import notes.Erdos559.SteinerRegularityTransfer
 import notes.Erdos559.SteinerMatchingVerified
 import notes.Erdos559.SteinerRobustSampling
@@ -22,3 +24,8 @@ import notes.Erdos559.SteinerConditionalLaw
 #print axioms SteinerRandomHostBudget.conditional_failure_tendsto
 #print axioms SteinerRegularityTransfer.finite_family
 #print axioms SteinerRegularityTransfer.lemma510
+#print axioms SteinerLayerCoupling.coupling
+#print axioms SteinerLayerCoupling.graphs_nested
+#print axioms SteinerLayerCoupling.edge_marginal
+#print axioms SteinerLayerCoupling.marginal_limit
+#print axioms SteinerUnionRate.ratio_limit
