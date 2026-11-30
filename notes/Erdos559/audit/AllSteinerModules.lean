@@ -1,3 +1,4 @@
+import notes.Erdos559.SteinerDensifierRed
 import notes.Erdos559.SteinerDensifierLower
 import notes.Erdos559.SteinerDensifierIncidence
 import notes.Erdos559.SteinerLayerOverlap
@@ -40,3 +41,8 @@ import notes.Erdos559.SteinerConditionalLaw
 #print axioms SteinerDensifierIncidence.claim4
 #print axioms SteinerDensifierIncidence.claim5
 #print axioms SteinerDensifierLower.large_cuts_whp
+#print axioms SteinerBicliqueDensity.graph_red_half
+#print axioms SteinerDensifierNiceLayer.nice_layer_cut
+#print axioms SteinerDensifierRedUnion.red_density
+#print axioms SteinerDensifierAdaptiveSizes.adaptive_whp
+#print axioms SteinerDensifierRed.after_alignment_whp

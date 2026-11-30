@@ -24,3 +24,8 @@
 'SteinerDensifierIncidence.claim4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerDensifierIncidence.claim5' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerDensifierLower.large_cuts_whp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerBicliqueDensity.graph_red_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerDensifierNiceLayer.nice_layer_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerDensifierRedUnion.red_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerDensifierAdaptiveSizes.adaptive_whp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerDensifierRed.after_alignment_whp' depends on axioms: [propext, Classical.choice, Quot.sound]

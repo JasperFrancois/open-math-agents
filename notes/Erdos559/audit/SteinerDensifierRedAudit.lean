@@ -1,0 +1,4 @@
+import notes.Erdos559.SteinerDensifierRed
+#print axioms SteinerDensifierRed.paper_bound
+#print axioms SteinerDensifierRed.after_alignment
+#print axioms SteinerDensifierRed.after_alignment_whp
