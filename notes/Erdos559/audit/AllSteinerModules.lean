@@ -1,0 +1,21 @@
+import notes.Erdos559.SteinerMatchingVerified
+import notes.Erdos559.SteinerRobustSampling
+import notes.Erdos559.SteinerDenseRegularCollection
+import notes.Erdos559.SteinerRandomHostBudget
+import notes.Erdos559.SteinerBaseSelection
+import notes.Erdos559.SteinerMatchingExtraction
+import notes.Erdos559.SteinerConditionalLaw
+
+/-! Combined axiom audit of the checked sparse-host notes, including the accepted Erdős 19 theorem. -/
+#print axioms SteinerUpperUniform.two_sided_failure_mass_le
+#print axioms SteinerUpperUniform.failure_tends_to_zero
+#print axioms SteinerLemma54.lemma54
+#print axioms PaperBlockThinning.graph_law
+#print axioms BlockThinning.cond_marginal
+#print axioms SteinerEquipartition.lemma58
+#print axioms RegularCollection.claim_one
+#print axioms SteinerDenseRegular.extract
+#print axioms SteinerBaseSelection.choose_base
+#print axioms SteinerConditionalLaw.conditional_probability
+#print axioms SteinerMatchingVerified.lemma513
+#print axioms SteinerRandomHostBudget.conditional_failure_tendsto

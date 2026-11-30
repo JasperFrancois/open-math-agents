@@ -1,0 +1,54 @@
+# Lean notes on the sparse host for Erdős 559
+
+These modules formalize parts of Draganić and Petrova’s proof of the size-Ramsey upper bound for graphs of maximum degree three. They were checked with Lean 4.33.1 and the Mathlib revision pinned by formal-conjectures at `9097e2f90e66`. Lemma and claim numbers below follow the paper. [Paper](https://arxiv.org/abs/2207.05048) · [Cubic-target reduction](https://github.com/lefttosolve2/open-math-agents/pull/157400)
+
+| Paper step | Checked result |
+| --- | --- |
+| Lemma 5.3 | `SteinerUpperUniform` bounds the chance that any large disjoint cut is too dense. It also gives a two-sided bound of `2 * exp (-n)` when `p*n ≥ 6*C²*(log 4 + 1)/γ⁴`. |
+| Lemmas 5.4, 5.6 and 5.7 | `SteinerSampling` proves the total edge budget, the exact independent-edge graph law after thinning, and the conditional probability of retaining a given edge. It also constructs designs on finite affine spaces. |
+| Lemma 5.8 | `SteinerEquipartition.lemma58` gives the trimming result for Mathlib equipartitions under explicit parameter inequalities. |
+| Lemma 5.9, sampling | `SteinerRobustSampling` fixes the good block families before the random draw. Its failure bound still holds when both the partition and the trims are chosen afterward. |
+| Lemma 5.9, Claims 1 and 2 | `SteinerRegularCollection`, `SteinerDensePair` and `SteinerDenseRegularCollection` combine the finite incidence count, Turán’s theorem and finite Ramsey extraction. `SteinerDenseRegular.extract` produces 21 pairwise regular cells with an explicit red edge count in each pair, given a partition and enough blue-clique-free blocks meeting the cells. |
+| Lemma 5.13 | `SteinerDegreeConcentration` proves the exact binomial degree law, a codegree bound of one and simultaneous concentration. `SteinerMatchingExtraction` extracts almost-perfect block matchings. `SteinerMatchingVerified.lemma513` imports the checked Erdős 19 colouring theorem and proves that the failure probability tends to zero at the density `p = n^(δ−1/2)`, for every fixed positive matching tolerance and `0 < δ < 1/2`. |
+| First-stage selection | `SteinerConditioning`, `SteinerConditionalLaw` and `SteinerBaseSelection` normalize the conditional graph distribution and use finite averaging to obtain one base outcome satisfying several requirements at once. |
+| Lemma 5.15 | `SteinerHostBudget` counts the edges of the actual union of the base graph and the embedded, blown-up graph cubes. `SteinerRandomHostBudget` gives failure probability at most `1/n` for all sufficiently large `n`, conditional on the paper’s first-stage edge and layer-count hypotheses. |
+
+The full Erdős 559 theorem still requires the sparse regularity partition and the monochromatic embedding arguments. The bounded-rank, pairwise-linear case of the edge-colouring input has been discharged by importing the accepted Erdős 19 proof from this project. The original attribution is preserved in that source.
+
+## Rechecking
+
+From the pinned formal-conjectures checkout, set `NOTES_ROOT` to the absolute path of this fork checkout and `NOTES_OUT` to an output directory. Its module names start with `notes.Erdos559`. With Bash, the following compiles the sources in dependency order and lets Lean find their compiled imports.
+
+```bash
+lake build FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
+mkdir -p "$NOTES_OUT/notes/Erdos559"
+export LEAN_PATH="$NOTES_OUT${LEAN_PATH:+:$LEAN_PATH}"
+for module in SteinerUpperUniform SteinerSampling SteinerEquipartition \
+  SteinerRobustSampling SteinerRegularCollection SteinerDensePair \
+  SteinerDenseRegularCollection SteinerHostBudget SteinerRandomHostBudget \
+  SteinerDegreeConcentration SteinerConditioning SteinerConditionalLaw \
+  SteinerBaseSelection SteinerMatchingExtraction
+do
+  lake env lean --root="$NOTES_ROOT" \
+    -o "$NOTES_OUT/notes/Erdos559/$module.olean" \
+    "$NOTES_ROOT/notes/Erdos559/$module.lean" || exit 1
+done
+```
+
+The final matching module imports the [previously accepted linear-family colouring proof](https://github.com/lefttosolve2/open-math-agents/blob/dd440133ad2360979b9059a984847273a7550b0f/proofs/Erdos19.erdos_19.variants.large_n.R1.H1.R1.H1.R1.H1.lean). The source Git blob is `5961164161d778c4b07b368d25f026f05c770e52`. First run the project checker on that proof so the formal-conjectures checkout has the generated `OMAReductions` library. Then, from the same pinned formal-conjectures checkout and with the same `LEAN_PATH` as above, compile the unchanged proof and four additional modules.
+
+```bash
+prior=Erdos19.erdos_19.variants.large_n.R1.H1.R1.H1.R1.H1
+mkdir -p "$NOTES_OUT/proofs"
+lake build OMAReductions.R_Erdos19_erdos_19_variants_large_n_R1_H1_R1_H1_R1
+lake env lean --root="$NOTES_ROOT" \
+  -o "$NOTES_OUT/proofs/$prior.olean" "$NOTES_ROOT/proofs/$prior.lean"
+for module in SteinerLinearColouring SteinerMatchingRates SteinerAlmostPerfect SteinerMatchingVerified
+do
+  lake env lean --root="$NOTES_ROOT" \
+    -o "$NOTES_OUT/notes/Erdos559/$module.olean" \
+    "$NOTES_ROOT/notes/Erdos559/$module.lean" || exit 1
+done
+```
+
+The main declarations were audited from fresh imports. Their axiom reports use only `propext`, `Classical.choice` and `Quot.sound`.
