@@ -19,3 +19,5 @@
 'SteinerUnionRate.ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerLayerUniformity.failure_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerLayerUniformity.lemma519' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerLayerOverlap.finite_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerLayerOverlap.lemma520' depends on axioms: [propext, Classical.choice, Quot.sound]

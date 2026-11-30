@@ -15,6 +15,7 @@ These modules formalize parts of Draganić and Petrova’s proof of the size-Ram
 | Lemma 5.15 | `SteinerHostBudget` counts the edges of the actual union of the base graph and the embedded, blown-up graph cubes. `SteinerRandomHostBudget` gives failure probability at most `1/n` for all sufficiently large `n`, conditional on the paper’s first-stage edge and layer-count hypotheses. |
 | Lemmas 5.17 and 5.18 | `SteinerLayerCoupling` couples the thinned bipartite layers with an independent-edge graph on the same vertex set. For `z` layers and thinning rate `q`, the ambient graph has edge probability `1−(1−q)^z`. Each thinned outcome is a subgraph. Within an active block pair an edge survives with probability `q/p`, tending to `1/C²` as `q` tends to zero. `SteinerUnionRate` justifies the approximation by `zq` when `zq` tends to zero. |
 | Lemma 5.19 | `SteinerLayerUniformity.lemma519` proves that the union of the unthinned bipartite layers is upper-uniform with probability tending to one. The bound uses the exact union rate `1−(1−p)^z`. It allows overlaps between layers and incomplete vertex coverage within them. The finite theorem gives failure probability at most `exp(−n)` once its density and overlap thresholds hold. |
+| Lemma 5.20 | `SteinerLayerOverlap.lemma520` proves that, with probability tending to one, at most `n^(3/2)` unordered edges appear in multiple layers and every edge appears in at most four layers. It applies for `p=log(n)/n`, at most `K n^(1/2+δ)` matching layers and `δ<1/10`. A first-moment estimate handles both events and allows dependence between different edges. |
 
 The full Erdős 559 theorem still requires the sparse regularity partition and the monochromatic embedding arguments. The bounded-rank, pairwise-linear case of the edge-colouring input has been discharged by importing the accepted Erdős 19 proof from this project. The original attribution is preserved in that source.
 
@@ -33,7 +34,8 @@ for module in SteinerUpperUniform SteinerSampling SteinerEquipartition \
   SteinerBaseSelection SteinerMatchingExtraction \
   SteinerSubcutTransfer SteinerAdditivePair SteinerThinningRates SteinerRegularityTransfer \
   SteinerMultipleExposure SteinerUnionRate SteinerBipartiteCells SteinerLayerThinning SteinerLayerCoupling \
-  SteinerCappedTail SteinerLayerCuts SteinerLayerUniformRates SteinerLayerUniformity
+  SteinerCappedTail SteinerLayerCuts SteinerLayerUniformRates SteinerLayerUniformity \
+  SteinerLayerMultiplicity SteinerOverlapProbability SteinerOverlapRates SteinerLayerOverlap
 do
   lake env lean --root="$NOTES_ROOT" \
     -o "$NOTES_OUT/notes/Erdos559/$module.olean" \

@@ -1,3 +1,4 @@
+import notes.Erdos559.SteinerLayerOverlap
 import notes.Erdos559.SteinerLayerUniformity
 import notes.Erdos559.SteinerLayerCoupling
 import notes.Erdos559.SteinerUnionRate
@@ -32,3 +33,5 @@ import notes.Erdos559.SteinerConditionalLaw
 #print axioms SteinerUnionRate.ratio_limit
 #print axioms SteinerLayerUniformity.failure_mass_le
 #print axioms SteinerLayerUniformity.lemma519
+#print axioms SteinerLayerOverlap.finite_failure
+#print axioms SteinerLayerOverlap.lemma520
