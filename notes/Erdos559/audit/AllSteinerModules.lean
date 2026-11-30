@@ -1,3 +1,5 @@
+import notes.Erdos559.SteinerDensifierLower
+import notes.Erdos559.SteinerDensifierIncidence
 import notes.Erdos559.SteinerLayerOverlap
 import notes.Erdos559.SteinerLayerUniformity
 import notes.Erdos559.SteinerLayerCoupling
@@ -35,3 +37,6 @@ import notes.Erdos559.SteinerConditionalLaw
 #print axioms SteinerLayerUniformity.lemma519
 #print axioms SteinerLayerOverlap.finite_failure
 #print axioms SteinerLayerOverlap.lemma520
+#print axioms SteinerDensifierIncidence.claim4
+#print axioms SteinerDensifierIncidence.claim5
+#print axioms SteinerDensifierLower.large_cuts_whp

@@ -1,0 +1,9 @@
+import notes.Erdos559.SteinerDensifierIncidence
+
+#print axioms SteinerDensifierIncidence.mem_richVertices
+#print axioms SteinerDensifierIncidence.sum_intersections
+#print axioms SteinerDensifierIncidence.light_loss
+#print axioms SteinerDensifierIncidence.many_frequent
+#print axioms SteinerDensifierIncidence.claim4
+#print axioms SteinerDensifierIncidence.claim5
+#print axioms SteinerDensifierIncidence.frequency_cap

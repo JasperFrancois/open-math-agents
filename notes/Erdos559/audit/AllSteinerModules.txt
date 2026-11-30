@@ -21,3 +21,6 @@
 'SteinerLayerUniformity.lemma519' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerLayerOverlap.finite_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerLayerOverlap.lemma520' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerDensifierIncidence.claim4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerDensifierIncidence.claim5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerDensifierLower.large_cuts_whp' depends on axioms: [propext, Classical.choice, Quot.sound]
