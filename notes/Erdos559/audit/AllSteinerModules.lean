@@ -1,3 +1,5 @@
+import notes.Erdos559.SteinerObservedActivations
+import notes.Erdos559.SteinerLayerRegularityTransfer
 import notes.Erdos559.SteinerDensifierRed
 import notes.Erdos559.SteinerDensifierLower
 import notes.Erdos559.SteinerDensifierIncidence
@@ -46,3 +48,10 @@ import notes.Erdos559.SteinerConditionalLaw
 #print axioms SteinerDensifierRedUnion.red_density
 #print axioms SteinerDensifierAdaptiveSizes.adaptive_whp
 #print axioms SteinerDensifierRed.after_alignment_whp
+#print axioms SteinerObservedActivations.joint_event
+#print axioms SteinerConditionalPieces.marked_edges_tail
+#print axioms SteinerProjectionOverlap.marked_bounds
+#print axioms SteinerProjectedCutTail.fixed_cut
+#print axioms SteinerConditionalUniform.finite_claim7
+#print axioms SteinerConditionalClaimSeven.claim7
+#print axioms SteinerLayerRegularityTransfer.lemma523

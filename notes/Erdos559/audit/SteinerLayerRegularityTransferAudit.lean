@@ -1,0 +1,4 @@
+import notes.Erdos559.SteinerLayerRegularityTransfer
+
+#print axioms SteinerLayerRegularityTransfer.compare
+#print axioms SteinerLayerRegularityTransfer.lemma523
