@@ -9,6 +9,7 @@ These modules formalize parts of Draganić and Petrova’s proof of the size-Ram
 | Lemma 5.8 | `SteinerEquipartition.lemma58` gives the trimming result for Mathlib equipartitions under explicit parameter inequalities. |
 | Lemma 5.9, sampling | `SteinerRobustSampling` fixes the good block families before the random draw. Its failure bound still holds when both the partition and the trims are chosen afterward. |
 | Lemma 5.9, Claims 1 and 2 | `SteinerRegularCollection`, `SteinerDensePair` and `SteinerDenseRegularCollection` combine the finite incidence count, Turán’s theorem and finite Ramsey extraction. `SteinerDenseRegular.extract` produces 21 pairwise regular cells with an explicit red edge count in each pair, given a partition and enough blue-clique-free blocks meeting the cells. |
+| Lemma 5.10 | `SteinerRegularityTransfer.lemma510` proves that thinning preserves every pair in a prescribed finite family of linear-sized regular red pairs with probability tending to one. The output pairs are `(4ε,q)`-regular and retain red density at least `γq/2`. The paper-rate proof uses an additive cut estimate and needs only the lower density bound `γp`; `SteinerSubcutTransfer` also provides a relative-error version for parent density at most `2p`. |
 | Lemma 5.13 | `SteinerDegreeConcentration` proves the exact binomial degree law, a codegree bound of one and simultaneous concentration. `SteinerMatchingExtraction` extracts almost-perfect block matchings. `SteinerMatchingVerified.lemma513` imports the checked Erdős 19 colouring theorem and proves that the failure probability tends to zero at the density `p = n^(δ−1/2)`, for every fixed positive matching tolerance and `0 < δ < 1/2`. |
 | First-stage selection | `SteinerConditioning`, `SteinerConditionalLaw` and `SteinerBaseSelection` normalize the conditional graph distribution and use finite averaging to obtain one base outcome satisfying several requirements at once. |
 | Lemma 5.15 | `SteinerHostBudget` counts the edges of the actual union of the base graph and the embedded, blown-up graph cubes. `SteinerRandomHostBudget` gives failure probability at most `1/n` for all sufficiently large `n`, conditional on the paper’s first-stage edge and layer-count hypotheses. |
@@ -27,7 +28,8 @@ for module in SteinerUpperUniform SteinerSampling SteinerEquipartition \
   SteinerRobustSampling SteinerRegularCollection SteinerDensePair \
   SteinerDenseRegularCollection SteinerHostBudget SteinerRandomHostBudget \
   SteinerDegreeConcentration SteinerConditioning SteinerConditionalLaw \
-  SteinerBaseSelection SteinerMatchingExtraction
+  SteinerBaseSelection SteinerMatchingExtraction \
+  SteinerSubcutTransfer SteinerAdditivePair SteinerThinningRates SteinerRegularityTransfer
 do
   lake env lean --root="$NOTES_ROOT" \
     -o "$NOTES_OUT/notes/Erdos559/$module.olean" \

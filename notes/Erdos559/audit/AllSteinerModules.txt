@@ -10,3 +10,5 @@
 'SteinerConditionalLaw.conditional_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerMatchingVerified.lemma513' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerRandomHostBudget.conditional_failure_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerRegularityTransfer.finite_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerRegularityTransfer.lemma510' depends on axioms: [propext, Classical.choice, Quot.sound]

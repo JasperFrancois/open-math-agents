@@ -1,3 +1,4 @@
+import notes.Erdos559.SteinerRegularityTransfer
 import notes.Erdos559.SteinerMatchingVerified
 import notes.Erdos559.SteinerRobustSampling
 import notes.Erdos559.SteinerDenseRegularCollection
@@ -19,3 +20,5 @@ import notes.Erdos559.SteinerConditionalLaw
 #print axioms SteinerConditionalLaw.conditional_probability
 #print axioms SteinerMatchingVerified.lemma513
 #print axioms SteinerRandomHostBudget.conditional_failure_tendsto
+#print axioms SteinerRegularityTransfer.finite_family
+#print axioms SteinerRegularityTransfer.lemma510
