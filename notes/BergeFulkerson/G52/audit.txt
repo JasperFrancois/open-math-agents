@@ -1,0 +1,3 @@
+'G52Covers.exact_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G52Covers.six_double_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BergeThreeCover.g52_no_three_matchings' depends on axioms: [propext, Classical.choice, Quot.sound]
