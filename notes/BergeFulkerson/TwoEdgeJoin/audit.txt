@@ -1,0 +1,8 @@
+'TwoEdgeJoin.glue_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoverAlignment.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplicedCovers.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplicedCovers.splice_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplicedCovers.splice_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondPalette.omits_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplicedCovers.insert_diamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplicedCovers.insert_diamond_double' depends on axioms: [propext, Classical.choice, Quot.sound]
