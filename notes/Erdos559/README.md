@@ -19,8 +19,9 @@ These modules formalize parts of Draganić and Petrova’s proof of the size-Ram
 | Lemma 5.22, Claims 4–5 and the sampling estimate | `SteinerDensifierIncidence` counts the partition cells meeting a densifier class and the vertices in those cells that belong to sufficiently large intersections. `SteinerDensifierLower` bounds the probability that any covered cut on two disjoint sets of size at least βm/2 has fewer than β²m²p/16 edges in its layer. At p = log(n)/n the failure probability is eventually at most exp(−n) for linear-sized cells and at most K n^(1/2+δ) layers, with δ < 1/2. The red-edge conclusion also requires Claim 6 and the blue-biclique exclusion. |
 | Lemma 5.22, red density after Claim 6 | `SteinerDensifierRed.after_alignment` starts with two cells sharing the number of nice layers specified by Claim 6. It proves the stated lower bound τ[1−(1−p)^z] on their red density. The proof counts red edges in activated block rectangles, using an explicit size threshold for excluding a blue complete bipartite graph, then sums across layers with bounded edge multiplicity. At p = log(n)/n the exceptional probability tends to zero simultaneously over all linear-sized cells, their sizes and colourings, so these may be chosen after sampling. The sparse regularity partition and existence of a common 21-tuple remain separate inputs. |
 | Lemma 5.23 | `SteinerLayerRegularityTransfer.lemma523` proves that conditional thinning preserves every qualifying red regular pair with both sides of linear size. For the exact union rates P and Q, a parent (ε,P)-regular pair of density ≥γP becomes (4ε,Q)-regular with density ≥γQ/2. For each fixed admissible first-stage host and colouring, the conditional failure probability is eventually at most 2 exp(−n). `SteinerObservedActivations.joint_event` identifies the conditional law by conditioning an independent edge sample on which disjoint pools it meets. |
+| Theorem 6.3, red reduced graph | `SteinerCommonMatches.simultaneous` finds a common vertex set supporting matchings into all prescribed classes. `SteinerMultipartiteCube.contains` uses those matchings to place a clique blow-up of a properly two-coloured target inside the cube of the base graph, with every edge crossing distinct multipartite classes. It takes the target copy on the common set as an input. Transferring this reduced copy to the red subgraph of the host requires the dense-pair argument. |
 
-The full Erdős 559 theorem still requires the sparse regularity partition and the monochromatic embedding arguments. The bounded-rank, pairwise-linear case of the edge-colouring input has been discharged by importing the accepted Erdős 19 proof from this project. The original attribution is preserved in that source.
+The full Erdős 559 theorem still requires combining the checked inputs with the monochromatic embedding arguments. A separate team contribution proves the sparse regularity partition and its equal-size cell interface. [Sparse regularity and cell interface](https://github.com/brennanmceachran/open-math-agents/blob/bcb6aaffe424e45f372ff32a368ebe05e5b8a9aa/contributions/Erdos559/SparseRegularCells.lean) The bounded-rank, pairwise-linear case of the edge-colouring input has been discharged by importing the accepted Erdős 19 proof from this project. The original attribution is preserved in that source.
 
 ## Rechecking
 
@@ -44,7 +45,8 @@ for module in SteinerUpperUniform SteinerSampling SteinerEquipartition \
   SteinerDensifierRedUnion SteinerDensifierRedSampling SteinerDensifierAdaptiveSizes SteinerDensifierRed \
   SteinerConditionalPieces SteinerProjectionOverlap SteinerLayerConditionalLaw SteinerObservedActivations \
   SteinerProjectedCutTail SteinerConditionalUniform SteinerConditionalRate SteinerConditionalThreshold \
-  SteinerConditionalClaimSeven SteinerConditionalRegular SteinerLayerRegularityTransfer
+  SteinerConditionalClaimSeven SteinerConditionalRegular SteinerLayerRegularityTransfer \
+  SteinerCommonMatches SteinerCubeTransfer SteinerMultipartiteCube
 do
   lake env lean --root="$NOTES_ROOT" \
     -o "$NOTES_OUT/notes/Erdos559/$module.olean" \

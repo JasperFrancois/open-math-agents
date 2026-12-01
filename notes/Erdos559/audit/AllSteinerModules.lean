@@ -1,3 +1,4 @@
+import notes.Erdos559.SteinerMultipartiteCube
 import notes.Erdos559.SteinerObservedActivations
 import notes.Erdos559.SteinerLayerRegularityTransfer
 import notes.Erdos559.SteinerDensifierRed
@@ -55,3 +56,5 @@ import notes.Erdos559.SteinerConditionalLaw
 #print axioms SteinerConditionalUniform.finite_claim7
 #print axioms SteinerConditionalClaimSeven.claim7
 #print axioms SteinerLayerRegularityTransfer.lemma523
+#print axioms SteinerCommonMatches.simultaneous
+#print axioms SteinerMultipartiteCube.contains

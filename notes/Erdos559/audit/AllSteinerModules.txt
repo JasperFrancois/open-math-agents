@@ -36,3 +36,5 @@
 'SteinerConditionalUniform.finite_claim7' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerConditionalClaimSeven.claim7' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerLayerRegularityTransfer.lemma523' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerCommonMatches.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerMultipartiteCube.contains' depends on axioms: [propext, Classical.choice, Quot.sound]
