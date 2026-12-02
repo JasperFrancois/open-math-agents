@@ -115,3 +115,8 @@
 'SteinerCycleDecomposition.maximal_family' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerCycleDecomposition.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerCycleDecomposition.from_core_and_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerReserveCoupling.seen_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerReserveCoupling.good_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerReserveCoupling.thinned_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerCycleCandidates.disjoint_subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerCycleCandidates.disjoint_regular' depends on axioms: [propext, Classical.choice, Quot.sound]

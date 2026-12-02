@@ -5,7 +5,8 @@ These modules formalize parts of Draganić and Petrova’s proof of the size-Ram
 | Paper step | Checked result |
 | --- | --- |
 | Lemma 3.8 and Theorem 3.11 | `SteinerRegularTrimming.trim_21` trims all 21 cells together, retaining at least three quarters of every cell, quantitative cross-degree and regularity. `SteinerCycleColors.ten` assigns ten labels so vertices at distance one or two use different labels. `SteinerCycleReserve.fallback_bound` bounds reserve-cell use from a uniform upper cut bound and the multiplicity of the anchors. |
-| Theorem 3.11, assembly | `SteinerReserveGraph.failure_mass` bounds all qualifying, possibly overlapping cuts in the independently sampled graph. `SteinerCyclePlacement.embed_levels` uses that event to extend an initial copy through every cycle level, assuming a copy can be found in each individual cycle's available candidates. `rounded_budget` verifies the rounded candidate and reserve sizes. |
+| Theorem 3.11, assembly | `SteinerReserveGraph.failure_mass` bounds all qualifying, possibly overlapping cuts in the independently sampled graph. `SteinerReserveCoupling.thinned_failure` transfers that bound to the actual union of thinned layers. `SteinerCyclePlacement.embed_levels` uses that event to extend an initial copy through every cycle level, assuming a copy can be found in each individual cycle's available candidates. `rounded_budget` verifies the rounded candidate and reserve sizes. |
+| Conlon, Nenadov and Trujić, Lemma 4.2 | `SteinerCycleCandidates.disjoint_regular` chooses disjoint slices of overlapping candidate sets and preserves their regularity and density bounds. A cycle transversal in the sparse pairs is still required. |
 | Lemma 4.4, cycle decomposition | `SteinerCycleDecomposition.ordered` gives a core with no long induced cycles and an ordered family of induced cycles, each with at most one earlier neighbor per vertex. `from_core_and_cycles` gives the entire embedding once the core and individual-cycle embedding inputs are supplied. |
 | Lemma 5.3 | `SteinerUpperUniform` bounds the chance that any large disjoint cut is too dense. It also gives a two-sided bound of `2 * exp (-n)` when `p*n ≥ 6*C²*(log 4 + 1)/γ⁴`. |
 | Lemmas 5.4, 5.6 and 5.7 | `SteinerSampling` proves the total edge budget, the exact independent-edge graph law after thinning, and the conditional probability of retaining a given edge. It also constructs designs on finite affine spaces. |
@@ -96,7 +97,8 @@ for module in SteinerBlueOrMultipartite SteinerMonochromaticTree SteinerLayerMon
   SteinerDeletionRegularCells SteinerDensifierRegularCells \
   SteinerRegularTrimming SteinerCycleReserve SteinerCycleColors \
   SteinerReserveTail SteinerReserveGraph SteinerCycleEmbedding SteinerCyclePlacement \
-  SteinerCycleStep SteinerCycleProcess SteinerCycleBudget SteinerCycleDecomposition; do
+  SteinerCycleStep SteinerCycleProcess SteinerCycleBudget SteinerCycleDecomposition \
+  SteinerReserveCoupling SteinerCycleCandidates; do
   lake env lean --root="$NOTES_ROOT" -o "$NOTES_OUT/notes/Erdos559/$module.olean" \
     "$NOTES_ROOT/notes/Erdos559/$module.lean" || exit 1
 done

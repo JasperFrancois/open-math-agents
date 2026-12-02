@@ -1,3 +1,5 @@
+import notes.Erdos559.SteinerCycleCandidates
+import notes.Erdos559.SteinerReserveCoupling
 import notes.Erdos559.SteinerCycleDecomposition
 import notes.Erdos559.SteinerCycleBudget
 import notes.Erdos559.SteinerCycleReserve
@@ -149,3 +151,8 @@ import notes.Erdos559.SteinerConditionalLaw
 #print axioms SteinerCycleDecomposition.maximal_family
 #print axioms SteinerCycleDecomposition.ordered
 #print axioms SteinerCycleDecomposition.from_core_and_cycles
+#print axioms SteinerReserveCoupling.seen_event
+#print axioms SteinerReserveCoupling.good_subset
+#print axioms SteinerReserveCoupling.thinned_failure
+#print axioms SteinerCycleCandidates.disjoint_subsets
+#print axioms SteinerCycleCandidates.disjoint_regular
