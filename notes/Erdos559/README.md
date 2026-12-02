@@ -310,3 +310,17 @@ lake env lean -j 1 --root="$NOTES_ROOT" "$NOTES_ROOT/notes/Erdos559/audit/ExactR
 ~~~
 
 The upstream step checker requires the exact parent on main and a standalone proof file under its 512 KiB limit. This branch carries the checked modular source and the precise statement audit.
+ 
+## Standalone proof of the Draganić–Petrova variant
+
+[DraganicPetrova.lean](standalone/DraganicPetrova.lean) contains the complete proof of the originally stated variant, including the cubic host and cubic completion. It imports the pinned ErdosProblems 559 module and Mathlib. The original source includes attribution to the reused Erdős #19 colouring proof and the team’s sparse regularity and tree modules.
+
+Lean 4.33.1 checked this exact source with only propext, Classical.choice and Quot.sound. The fixture also checked the type of the original formal-conjectures statement. SHA-256 31148832c8370a790335a186c04afc61521362852306ab2a735d56a283355e52.
+
+From the pinned formal-conjectures checkout after its dependencies are built, run:
+
+~~~bash
+lake env lean -j 1 /path/to/DraganicPetrova.lean
+~~~
+
+The 2,304,587-byte file exceeds the stock 512 KiB submission limit. The current checker has a maintainer-managed per-problem size allowance for direct catalogue proofs. The standalone source is published here on the fork.
