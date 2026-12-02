@@ -1,3 +1,5 @@
+import notes.Erdos559.SteinerDensifierAlignment
+import notes.Erdos559.SteinerRegularSupports
 import notes.Erdos559.SteinerSampledCliqueMono
 import notes.Erdos559.SteinerMonochromaticTree
 import notes.Erdos559.SteinerBlueTree
@@ -79,3 +81,10 @@ import notes.Erdos559.SteinerConditionalLaw
 #print axioms SteinerMatchingLayerMono.monochromatic_at_scale
 #print axioms SteinerLayerMonoScale.parameters
 #print axioms SteinerSampledCliqueMono.whp
+#print axioms SteinerBluePacking.pack_or_delete
+#print axioms SteinerDensifierAlternative.in_layer
+#print axioms SteinerDensifierAlternative.trim_uniform
+#print axioms SteinerDensifierInterface.niceLayer
+#print axioms SteinerAlignmentRates.claim6
+#print axioms SteinerRegularSupports.good_nonempty
+#print axioms SteinerDensifierAlignment.aligned_cells
