@@ -1,3 +1,5 @@
+import notes.Erdos559.SteinerMonochromaticTree
+import notes.Erdos559.SteinerBlueTree
 import notes.Erdos559.SteinerRedCubeLift
 import notes.Erdos559.SteinerMultipartiteCube
 import notes.Erdos559.SteinerObservedActivations
@@ -62,3 +64,11 @@ import notes.Erdos559.SteinerConditionalLaw
 #print axioms SteinerBicliqueDensity.few_missing_pairs
 #print axioms SteinerDenseTransfer.contains
 #print axioms SteinerRedCubeLift.contains
+#print axioms SteinerBlueSlots.allocate
+#print axioms SteinerBlueTreeLift.degree_occupancy
+#print axioms SteinerTreeRoot.ofTree
+#print axioms SteinerBlueTree.contains
+#print axioms SteinerTruncationTree.isTree
+#print axioms SteinerTruncationTree.degree_le
+#print axioms SteinerBlueOrMultipartite.dichotomy
+#print axioms SteinerMonochromaticTree.contains
