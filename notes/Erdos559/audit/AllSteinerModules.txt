@@ -67,3 +67,5 @@
 'SteinerRichMatchingLayer.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerRichMatchingLayer.trim_of_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerRichMatchingLayer.matching_majority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerMatchingLayerAlternatives.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerMatchingLayerAlternatives.deletion_cores' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,3 +1,4 @@
+import notes.Erdos559.SteinerMatchingLayerAlternatives
 import notes.Erdos559.SteinerRichMatchingLayer
 import notes.Erdos559.SteinerDensifierAlignment
 import notes.Erdos559.SteinerRegularSupports
@@ -94,3 +95,5 @@ import notes.Erdos559.SteinerConditionalLaw
 #print axioms SteinerRichMatchingLayer.alternative
 #print axioms SteinerRichMatchingLayer.trim_of_mass
 #print axioms SteinerRichMatchingLayer.matching_majority
+#print axioms SteinerMatchingLayerAlternatives.uniform
+#print axioms SteinerMatchingLayerAlternatives.deletion_cores
