@@ -97,3 +97,5 @@ import notes.Erdos559.SteinerConditionalLaw
 #print axioms SteinerRichMatchingLayer.matching_majority
 #print axioms SteinerMatchingLayerAlternatives.uniform
 #print axioms SteinerMatchingLayerAlternatives.deletion_cores
+#print axioms SteinerMatchingLayerAlternatives.deletion_fraction
+#print axioms SteinerMatchingLayerAlternatives.choose_class_size

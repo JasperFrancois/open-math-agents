@@ -124,4 +124,75 @@ theorem deletion_cores [Fintype V] (B R : SimpleGraph V)
   choose core props using existsCore
   exact ⟨blocks, area, size, core, props⟩
 
+/-- A majority of deletion layers supplies at least a `γ/8` fraction of
+all present blocks when the layers cover their labels. -/
+theorem deletion_fraction [Fintype V] (L G : Finset I) (labels : I → Finset J)
+    (W : J → Finset V) (present good : Finset J) (γ : ℝ) (C : ℕ)
+    (hc : 0 < C) (hγ : 0 ≤ γ) (majority : L.card ≤ 2 * G.card)
+    (cover : present ⊆ L.biUnion labels)
+    (matching : ∀ i ∈ L, ((labels i : Finset J) : Set J).PairwiseDisjoint W)
+    (size : ∀ i ∈ L, ∀ j ∈ labels i, (W j).card = C)
+    (count : (G.card : ℝ) * (γ * Fintype.card V) ≤ 4 * C * good.card) :
+    γ / 8 * present.card ≤ (good.card : ℝ) := by
+  have cap (i : I) (hi : i ∈ L) : (labels i).card * C ≤ Fintype.card V := by
+    have card : ((labels i).biUnion W).card = (labels i).card * C := by
+      rw [Finset.card_biUnion (matching i hi)]
+      simpa using Finset.sum_const_nat (size i hi)
+    rw [← card]
+    exact Finset.card_le_univ _
+  have unionCap : present.card * C ≤ L.card * Fintype.card V := calc
+    _ ≤ (∑ i ∈ L, (labels i).card) * C := Nat.mul_le_mul_right _
+      ((Finset.card_le_card cover).trans Finset.card_biUnion_le)
+    _ = ∑ i ∈ L, (labels i).card * C := Finset.sum_mul ..
+    _ ≤ ∑ _i ∈ L, Fintype.card V := Finset.sum_le_sum cap
+    _ = _ := by simp
+  have unionCap' : (present.card : ℝ) * C ≤ L.card * Fintype.card V := by exact_mod_cast unionCap
+  have majority' : (L.card : ℝ) ≤ 2 * G.card := by exact_mod_cast majority
+  have hc' : (0 : ℝ) < C := by exact_mod_cast hc
+  apply le_of_mul_le_mul_right _ (show (0 : ℝ) < 8 * C by positivity)
+  calc
+    γ / 8 * present.card * (8 * C) = γ * ((present.card : ℝ) * C) := by ring
+    _ ≤ γ * ((L.card : ℝ) * Fintype.card V) := mul_le_mul_of_nonneg_left unionCap' hγ
+    _ ≤ γ * (2 * G.card * Fintype.card V) := by
+      exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right majority' (by positivity)) hγ
+    _ = 2 * (G.card * (γ * Fintype.card V)) := by ring
+    _ ≤ 2 * (4 * C * good.card) := mul_le_mul_of_nonneg_left count (by norm_num)
+    _ = _ := by ring
+
+/-- Choose one positive class size for all densifiers, with an explicit
+two-sided bound after taking the natural floor. -/
+theorem choose_class_size {target : ℝ} {D q c : ℕ}
+    (hD : 0 < D) (hq : 0 < q) (hc : 0 < c)
+    (room : 80 * (D : ℝ)^2 * q * c ≤ target) :
+    ∃ m : ℕ, 0 < m ∧ 40 * (D : ℝ)^2 * q * (m * c : ℕ) ≤ target ∧
+      target ≤ 80 * (D : ℝ)^2 * q * (m * c : ℕ) := by
+  let den : ℝ := 40 * (D : ℝ)^2 * q
+  have denpos : 0 < den := by dsimp [den]; positivity
+  have budget : 2 * c ≤ target / den := by
+    apply (le_div_iff₀ denpos).2
+    calc
+      (2 * c : ℝ) * den = 80 * (D : ℝ)^2 * q * c := by dsimp [den]; ring
+      _ ≤ target := room
+  have hc' : (0 : ℝ) < c := by exact_mod_cast hc
+  have rate : 0 ≤ target / den := by linarith
+  let m := packingSize (target / den) 1 c
+  obtain ⟨floor, upper⟩ := packingSize_bounds (C := 1) rate hc (by simpa only [Nat.cast_one, mul_one] using budget)
+  simp only [Nat.cast_one, mul_one] at floor upper
+  change (m : ℝ) * c ≤ target / den at floor
+  change target / den ≤ 2 * c * m at upper
+  refine ⟨m, ?_, ?_, ?_⟩
+  · by_contra! h
+    have zero : m = 0 := by omega
+    rw [zero, Nat.cast_zero, mul_zero] at upper
+    linarith
+  · rw [Nat.cast_mul]
+    have h := (le_div_iff₀ denpos).1 floor
+    change den * ((m : ℝ) * c) ≤ target
+    rwa [mul_comm]
+  · rw [Nat.cast_mul]
+    have h := (div_le_iff₀ denpos).1 upper
+    calc
+      target ≤ (2 * c * (m : ℝ)) * den := h
+      _ = 80 * (D : ℝ)^2 * q * ((m : ℝ) * c) := by dsimp [den]; ring
+
 end SteinerMatchingLayerAlternatives
