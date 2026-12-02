@@ -1,3 +1,5 @@
+import notes.Erdos559.SteinerCoreUniversal
+import notes.Erdos559.SteinerCoreCell
 import notes.Erdos559.SteinerCycleCandidates
 import notes.Erdos559.SteinerReserveCoupling
 import notes.Erdos559.SteinerCycleDecomposition
@@ -156,3 +158,35 @@ import notes.Erdos559.SteinerConditionalLaw
 #print axioms SteinerReserveCoupling.thinned_failure
 #print axioms SteinerCycleCandidates.disjoint_subsets
 #print axioms SteinerCycleCandidates.disjoint_regular
+#print axioms SteinerLayeringTree.reachAt.lower
+#print axioms SteinerLayeringTree.index_eq_iff
+#print axioms SteinerLayeringTree.parents
+#print axioms SteinerLayeringTree.dist_levels
+#print axioms SteinerLayeringTree.quotient_tree
+#print axioms SteinerLayeringTree.quotient_degree
+#print axioms SteinerLayeringTree.contained_of_parts
+#print axioms SteinerLayeringTree.connected_blowup
+#print axioms SteinerChordlessSeparator.shortest_chordless
+#print axioms SteinerChordlessSeparator.path_through
+#print axioms SteinerChordlessSeparator.append_cycle
+#print axioms SteinerChordlessSeparator.separator_distance
+#print axioms SteinerLayeringTree.connected_inside_component
+#print axioms SteinerLayeringTree.connected_below
+#print axioms SteinerLayeringTree.part_radius
+#print axioms SteinerLayeringTree.ball_size
+#print axioms SteinerLayeringTree.connected_of_chordality
+#print axioms SteinerChordlessSeparator.induced_of_walk
+#print axioms SteinerChordlessSeparator.chordality_of_no_long
+#print axioms SteinerTreeJoin.isTree
+#print axioms SteinerTreeJoin.same_part
+#print axioms SteinerTreeJoin.degree_le
+#print axioms SteinerTreeJoin.join_copies
+#print axioms SteinerLayeringTree.induce_chordality
+#print axioms SteinerLayeringTree.pieces_blowup
+#print axioms SteinerLayeringTree.of_no_long_cycles
+#print axioms SteinerLayeringTree.promote_cycle
+#print axioms SteinerLayeringTree.core_blowup
+#print axioms SteinerLayeringTree.core_in_cell
+#print axioms SteinerLayeringTree.blowup_neighbor
+#print axioms SteinerLayeringTree.universal_in_cell
+#print axioms SteinerLayeringTree.start_from_universal
