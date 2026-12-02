@@ -1,3 +1,4 @@
+import notes.Erdos559.SteinerSampledCliqueMono
 import notes.Erdos559.SteinerMonochromaticTree
 import notes.Erdos559.SteinerBlueTree
 import notes.Erdos559.SteinerRedCubeLift
@@ -73,3 +74,8 @@ import notes.Erdos559.SteinerConditionalLaw
 #print axioms SteinerBlueOrMultipartite.dichotomy
 #print axioms SteinerMonochromaticTree.contains
 #print axioms SteinerMonochromaticTree.uniform
+#print axioms SteinerRamseyFibres.majority
+#print axioms SteinerLayerMonochromatic.of_joint
+#print axioms SteinerMatchingLayerMono.monochromatic_at_scale
+#print axioms SteinerLayerMonoScale.parameters
+#print axioms SteinerSampledCliqueMono.whp

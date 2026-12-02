@@ -23,6 +23,7 @@ These modules formalize parts of Draganić and Petrova’s proof of the size-Ram
 | Theorem 6.3, red host graph | `SteinerRedCubeLift.contains` transfers the reduced copy into the actual red host. For a target of maximum degree at most D, `SteinerDenseTransfer.contains` uses a missing-edge fraction of at most 1/(16D²) on equal-size cross-pairs. The generalized biclique estimate supplies this density for an explicit fixed class size in terms of D and s. |
 | Lemma A.5, blue tree lift | `SteinerTreeRoot.ofTree` roots the original tree using graph distance. `SteinerBlueTree.contains` lifts an auxiliary blue copy of its truncation to an actual blue clique blow-up of the tree. It uses disjoint clique classes and blue biclique sides of size at least (D+D²)k, where D bounds the degree. The row below combines this lift with the red case. |
 | Theorem 6.3, both embedding branches | `SteinerTruncationTree` checks that the truncation is a tree of maximum degree at most D². `SteinerMonochromaticTree.contains` combines the checked blue lift, the tree-versus-multipartite dichotomy, and the red embedding in one statement for a fixed tree. `SteinerMonochromaticTree.uniform` chooses a single colour that works for every target tree within the given degree and order bounds. Its finite inputs include jointness, target copies in sufficiently large subsets, and complete cross-pairs in the host cube. |
+| Lemma 6.4, monochromatic matching layers | `SteinerRamseyFibres.majority` selects equal-size monochromatic cliques on at least half the eligible indices. `SteinerMatchingLayerMono.monochromatic_at_scale` uses that selection to embed all bounded-degree target trees in one colour inside the ambient test set. `SteinerSampledCliqueMono.whp` chooses linear cut and target thresholds, then applies the sampled jointness bound with failure mass at most z exp(−N) for all layers, test sets and colourings together. |
 
 The full Erdős 559 theorem still requires combining the checked inputs with the monochromatic embedding arguments. A separate team contribution proves the sparse regularity partition and its equal-size cell interface. [Sparse regularity and cell interface](https://github.com/brennanmceachran/open-math-agents/blob/bcb6aaffe424e45f372ff32a368ebe05e5b8a9aa/contributions/Erdos559/SparseRegularCells.lean) The bounded-rank, pairwise-linear case of the edge-colouring input has been discharged by importing the accepted Erdős 19 proof from this project. The original attribution is preserved in that source.
 
@@ -52,7 +53,8 @@ for module in SteinerUpperUniform SteinerSampling SteinerEquipartition \
   SteinerCommonMatches SteinerCubeTransfer SteinerMultipartiteCube \
   SteinerDenseTransfer SteinerRedCubeLift \
   SteinerBlueSlots SteinerBlueTreeLift SteinerBlueTruncation SteinerTreeRoot SteinerBlueTree \
-  SteinerParentGraph SteinerTruncationTree SteinerRedFromParts
+  SteinerParentGraph SteinerTruncationTree SteinerRedFromParts \
+  SteinerRamseyFibres SteinerLayerMonoScale
 do
   lake env lean --root="$NOTES_ROOT" \
     -o "$NOTES_OUT/notes/Erdos559/$module.olean" \
@@ -66,7 +68,8 @@ The combined tree-embedding module imports [Brennan McEachran's checked tree dic
 team_commit=52a1ee4f81018a92970fe15f4b12f602d093d144
 team_root=$(mktemp -d)
 team_modules=(JointExpander ExpanderTreeExtension ExpanderTreeStep ExpanderTreeLeaf
-  ExpanderTreeEmbedding JointTreeRamsey TreeMultipartite TreeRamseyDichotomy)
+  ExpanderTreeEmbedding JointTreeRamsey TreeMultipartite TreeRamseyDichotomy
+  SteinerReservoir SteinerMarginals SteinerLayerDegrees SteinerLayerCuts SteinerLayerJoint SteinerJointScale)
 team_files=()
 for module in "${team_modules[@]}"; do
   team_files+=("contributions/Erdos559/$module.lean")
@@ -78,7 +81,8 @@ for module in "${team_modules[@]}"; do
   lake env lean --root="$team_root" -o "$NOTES_OUT/contributions/Erdos559/$module.olean" \
     "$team_root/contributions/Erdos559/$module.lean" || exit 1
 done
-for module in SteinerBlueOrMultipartite SteinerMonochromaticTree; do
+for module in SteinerBlueOrMultipartite SteinerMonochromaticTree SteinerLayerMonochromatic 
+  SteinerActualCliqueLayer SteinerMatchingLayerMono SteinerSampledCliqueMono; do
   lake env lean --root="$NOTES_ROOT" -o "$NOTES_OUT/notes/Erdos559/$module.olean" \
     "$NOTES_ROOT/notes/Erdos559/$module.lean" || exit 1
 done

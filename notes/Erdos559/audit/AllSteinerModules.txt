@@ -50,3 +50,8 @@
 'SteinerBlueOrMultipartite.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerMonochromaticTree.contains' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerMonochromaticTree.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerRamseyFibres.majority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerLayerMonochromatic.of_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerMatchingLayerMono.monochromatic_at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerLayerMonoScale.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerSampledCliqueMono.whp' depends on axioms: [propext, Classical.choice, Quot.sound]
