@@ -128,3 +128,30 @@ done
 ```
 
 The main declarations were audited from fresh imports. Their axiom reports use only `propext`, `Classical.choice` and `Quot.sound`.
+
+## Regularity inheritance and the cycle embedding
+
+`SteinerInheritanceSmallSets.count_bad_pairs` gives an exponentially small fraction of bad pairs of samples under explicit medium-cut and test-sample bounds. `SteinerVertexSample.sample_degrees` and `SteinerInheritanceVertexTests.test_exists` supply the tests using Bernoulli concentration. `SteinerMediumCutUniformity.failure_mass` supplies the upper cut bounds with failure probability at most `1/N³`.
+
+`SteinerInheritanceUniform.all_large_cuts` controls inheritance failures simultaneously over eligible cuts and subgraphs. `SteinerInheritanceAsymptotic.eventually_total_failure` bounds its scalar error budget by `2 exp(−N)` at the sparse host exponent, using the stated count and cover parameters.
+
+`SteinerPreparedInheritedCells.prepare` assembles 21 trimmed cells with regular pairs, link margins and inherited regularity. `SteinerInheritedCellEmbedding.embed_given_inherited_cells` uses these properties and its explicit core, arm and bank hypotheses to embed the target. Closing the theorem still requires matching these numerical hypotheses to the same monochromatic host construction.
+
+The supplementary audit checks 102 declarations from 28 new modules. After building the earlier modules, build these modules in the following order to reproduce it.
+
+```bash
+for module in SteinerUnsplitPath SteinerCycleArms SteinerLongCycleEmbedding \
+  SteinerCycleAnchorSupply SteinerAnchoredCycleOracle SteinerInitialCore \
+  SteinerInheritedCellEmbedding SteinerArmExpansionEvent SteinerArmBudget \
+  SteinerInheritanceWitnesses SteinerInheritancePairs SteinerInheritanceSampling \
+  SteinerInheritanceConditioning SteinerInheritanceUniform SteinerSubsetEntropy \
+  SteinerInheritanceRates SteinerInheritanceFailureBudget SteinerInheritanceCompression \
+  SteinerMediumCutUniformity SteinerVertexSample SteinerInheritanceTestFamily \
+  SteinerInheritanceBadSamples SteinerInheritanceSmallSets SteinerInheritancePruning \
+  SteinerInheritanceAsymptotic SteinerInheritanceVertexTests SteinerInheritanceTrim \
+  SteinerPreparedInheritedCells; do
+  lake env lean --root="$NOTES_ROOT" -o "$NOTES_OUT/notes/Erdos559/$module.olean" \
+    "$NOTES_ROOT/notes/Erdos559/$module.lean" || exit 1
+done
+lake env lean --root="$NOTES_ROOT" "$NOTES_ROOT/notes/Erdos559/audit/InheritanceAndCycleAudit.lean"
+```

@@ -1,0 +1,131 @@
+import notes.Erdos559.SteinerUnsplitPath
+import notes.Erdos559.SteinerCycleArms
+import notes.Erdos559.SteinerLongCycleEmbedding
+import notes.Erdos559.SteinerCycleAnchorSupply
+import notes.Erdos559.SteinerAnchoredCycleOracle
+import notes.Erdos559.SteinerInitialCore
+import notes.Erdos559.SteinerInheritedCellEmbedding
+import notes.Erdos559.SteinerArmExpansionEvent
+import notes.Erdos559.SteinerArmBudget
+import notes.Erdos559.SteinerInheritanceWitnesses
+import notes.Erdos559.SteinerInheritancePairs
+import notes.Erdos559.SteinerInheritanceSampling
+import notes.Erdos559.SteinerInheritanceConditioning
+import notes.Erdos559.SteinerInheritanceUniform
+import notes.Erdos559.SteinerSubsetEntropy
+import notes.Erdos559.SteinerInheritanceRates
+import notes.Erdos559.SteinerInheritanceFailureBudget
+import notes.Erdos559.SteinerInheritanceCompression
+import notes.Erdos559.SteinerMediumCutUniformity
+import notes.Erdos559.SteinerVertexSample
+import notes.Erdos559.SteinerInheritanceTestFamily
+import notes.Erdos559.SteinerInheritanceBadSamples
+import notes.Erdos559.SteinerInheritanceSmallSets
+import notes.Erdos559.SteinerInheritancePruning
+import notes.Erdos559.SteinerInheritanceAsymptotic
+import notes.Erdos559.SteinerInheritanceVertexTests
+import notes.Erdos559.SteinerInheritanceTrim
+import notes.Erdos559.SteinerPreparedInheritedCells
+
+#print axioms SteinerEmbeddingBanks.path_of_candidates
+#print axioms SteinerCycleArms.mem_reached_iff
+#print axioms SteinerCycleArms.path_of_reached
+#print axioms SteinerCycleArms.unreached_lt_of_regular
+#print axioms SteinerCycleArms.arm_reaches_most
+#print axioms SteinerCycleArms.stitch_reachable_arms
+#print axioms SteinerCycleArms.reserve_disjoint_arms
+#print axioms SteinerCycleArms.arm_reaches_most_variable
+#print axioms SteinerCycleArms.trim_arms
+#print axioms SteinerCycleArms.arm_reaches_most_after_trim
+#print axioms SteinerCycleArms.middle_candidates_properties
+#print axioms SteinerCycleArms.long_cycle_from_middle_oracle
+#print axioms SteinerLongCycleEmbedding.path_of_regular_candidates
+#print axioms SteinerLongCycleEmbedding.long_cycle_from_anchored_banks
+#print axioms SteinerCycleAnchorSupply.prepare_anchored_pools
+#print axioms SteinerCycleAnchorSupply.outside_endpoint_cell
+#print axioms SteinerCycleAnchorSupply.reindexed_repetition
+#print axioms SteinerCycleAnchorSupply.eligible_lower
+#print axioms SteinerCycleAnchorSupply.distinct_representatives
+#print axioms SteinerCycleAnchorSupply.retained_of_quarter
+#print axioms SteinerAnchoredCycleOracle.canEmbed_of_anchored_cycles
+#print axioms SteinerAnchoredCycleOracle.indexed_cycle_from_anchored_banks
+#print axioms SteinerAnchoredCycleOracle.bank_budget_mono
+#print axioms SteinerAnchoredCycleOracle.canEmbed_from_inheritance_and_banks
+#print axioms SteinerInitialCore.embed_levels_with_core
+#print axioms SteinerInitialCore.withoutCore_degree
+#print axioms SteinerInitialCore.longCycle_outside_core
+#print axioms SteinerInitialCore.candidates_outside_core
+#print axioms SteinerInitialCore.restore_core
+#print axioms SteinerInheritedCellEmbedding.embed_given_inherited_cells
+#print axioms SteinerArmExpansionEvent.cut_tail
+#print axioms SteinerArmExpansionEvent.arm_cut_tail
+#print axioms SteinerArmExpansionEvent.failure_mass
+#print axioms SteinerArmExpansionEvent.good_subset
+#print axioms SteinerArmExpansionEvent.neighbor_expand
+#print axioms SteinerArmExpansionEvent.arm_reaches_most
+#print axioms SteinerArmBudget.scaled_powers
+#print axioms SteinerArmBudget.finite_growth
+#print axioms SteinerArmBudget.eventually_budgets
+#print axioms SteinerArmBudget.eventually_nat_budgets
+#print axioms SteinerInheritanceWitnesses.extract_family
+#print axioms SteinerInheritanceWitnesses.contains_event
+#print axioms SteinerInheritanceWitnesses.independent_tests
+#print axioms SteinerInheritanceWitnesses.witness_product
+#print axioms SteinerInheritancePairs.exposure_disjoint
+#print axioms SteinerInheritancePairs.witness_probability
+#print axioms SteinerInheritanceSampling.extract_bad_pairs
+#print axioms SteinerInheritanceSampling.large_cover_tail
+#print axioms SteinerInheritanceConditioning.expose_then
+#print axioms SteinerInheritanceConditioning.exposure_outside_cut
+#print axioms SteinerInheritanceConditioning.conditional_inheritance
+#print axioms SteinerInheritanceUniform.cut_card
+#print axioms SteinerInheritanceUniform.cut_budget_tail
+#print axioms SteinerInheritanceUniform.fixed_cut_tail
+#print axioms SteinerInheritanceUniform.all_large_cuts
+#print axioms SteinerSubsetEntropy.card_bad_witnesses
+#print axioms SteinerSubsetEntropy.choose_le_density_pow
+#print axioms SteinerSubsetEntropy.card_bad_bound_choose
+#print axioms SteinerSubsetEntropy.card_bad_bound
+#print axioms SteinerSubsetEntropy.bad_mass
+#print axioms SteinerSubsetEntropy.bad_mass_ratio
+#print axioms SteinerInheritanceRates.power_of_fraction
+#print axioms SteinerInheritanceRates.bad_fraction
+#print axioms SteinerInheritanceRates.weighted_choose
+#print axioms SteinerInheritanceRates.weighted_bad_count
+#print axioms SteinerInheritanceFailureBudget.pair_intensity
+#print axioms SteinerInheritanceFailureBudget.total_failure
+#print axioms SteinerInheritanceCompression.high_degree_witnesses
+#print axioms SteinerInheritanceCompression.low_degree_witnesses
+#print axioms SteinerInheritanceCompression.few_exceptional_of_regular
+#print axioms SteinerInheritanceCompression.compressed_source_witness
+#print axioms SteinerInheritanceCompression.small_target_of_no_source_witness
+#print axioms SteinerInheritanceCompression.regular_of_few_target_exceptions
+#print axioms SteinerMediumCutUniformity.failure_mass
+#print axioms SteinerMediumCutUniformity.density_le
+#print axioms SteinerVertexSample.additive_prescribed
+#print axioms SteinerVertexSample.intersection_tail
+#print axioms SteinerVertexSample.simultaneous
+#print axioms SteinerVertexSample.sample_degrees
+#print axioms SteinerInheritanceTestFamily.mem_tests
+#print axioms SteinerInheritanceTestFamily.card_tests_le
+#print axioms SteinerInheritanceTestFamily.card_tests_le_two_pow
+#print axioms SteinerInheritanceTestFamily.eventually_test_entropy
+#print axioms SteinerInheritanceBadSamples.hits_card
+#print axioms SteinerInheritanceBadSamples.pair_count
+#print axioms SteinerInheritanceSmallSets.count_bad_pairs
+#print axioms SteinerInheritancePruning.onActive_le
+#print axioms SteinerInheritancePruning.links_onActive
+#print axioms SteinerInheritancePruning.quality_onCut
+#print axioms SteinerInheritancePruning.cover_exists
+#print axioms SteinerInheritancePruning.covers_union
+#print axioms SteinerInheritancePruning.active_of_trimmed
+#print axioms SteinerInheritancePruning.inherit_after_covers
+#print axioms SteinerInheritanceAsymptotic.rooms
+#print axioms SteinerInheritanceAsymptotic.eventually_rooms
+#print axioms SteinerInheritanceAsymptotic.eventually_total_failure
+#print axioms SteinerInheritanceVertexTests.tests_range
+#print axioms SteinerInheritanceVertexTests.tests_card
+#print axioms SteinerInheritanceVertexTests.test_exists
+#print axioms SteinerInheritanceTrim.trim_after_cover
+#print axioms SteinerInheritanceTrim.trim_complete_after_cover
+#print axioms SteinerPreparedInheritedCells.prepare
