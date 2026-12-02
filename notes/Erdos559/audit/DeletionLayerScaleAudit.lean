@@ -1,0 +1,40 @@
+import notes.Erdos559.SteinerSelectedLayerHostRates
+import notes.Erdos559.SteinerAmbientAccuracy
+import notes.Erdos559.SteinerDeletionPresent
+import notes.Erdos559.SteinerDeletionPresentBudget
+import notes.Erdos559.SteinerRegionDeletionCells
+import notes.Erdos559.SteinerCanonicalHostPackingFromLayers
+import notes.Erdos559.SteinerCanonicalDenseEvents
+import notes.Erdos559.SteinerDeletionLayerRate
+import notes.Erdos559.SteinerJointRobustBase
+
+/-! Axiom checks for the corrected deletion-scale construction. -/
+
+#print axioms SteinerSelectedLayerHost.eventually_choose
+#print axioms SteinerSelectedLayerHost.eventually_choose_tagged
+#print axioms SteinerAmbientAccuracy.regular_mono
+#print axioms SteinerAmbientAccuracy.equalCut_good_of_le
+#print axioms SteinerAmbientAccuracy.good_of_le
+#print axioms SteinerAmbientAccuracy.equalCut_failure_le
+#print axioms SteinerAmbientAccuracy.failure_le
+#print axioms SteinerDeletionPresent.retained_blocks
+#print axioms SteinerDeletionPresent.exceptional_relative
+#print axioms SteinerDeletionPresentBudget.of_matching
+#print axioms SteinerRegionDeletionCells.density_budget
+#print axioms SteinerRegionDeletionCells.base_cells
+#print axioms SteinerCanonicalHostPackingFromLayers.of_layers
+#print axioms SteinerCanonicalDenseEvents.Good
+#print axioms SteinerCanonicalDenseEvents.failure_le
+#print axioms SteinerCanonicalDenseEvents.whp
+#print axioms SteinerCanonicalDenseEvents.tagged_whp
+#print axioms SteinerDeletionLayerRate.replication_upper
+#print axioms SteinerDeletionLayerRate.eventually_count_bounds
+#print axioms SteinerDeletionLayerRate.eventually_matching_fit
+#print axioms SteinerDeletionLayerRate.eventually_sparse_rate_window
+#print axioms SteinerJointRobustBase.failure_mass
+#print axioms SteinerJointRobustBase.exceptional_le
+#print axioms SteinerJointRobustBase.eventually_threshold
+#print axioms SteinerJointRobustBase.choose
+#print axioms SteinerJointRobustBase.RobustWitness.conditional_bounds
+#print axioms SteinerJointRobustBase.eventually_choose
+#print axioms SteinerJointRobustBase.exists_tolerances_eventually_choose_good

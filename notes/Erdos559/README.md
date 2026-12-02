@@ -227,3 +227,23 @@ for module in SteinerTaggedCountBounds SteinerDenseLayerEvents SteinerFixedHostB
 done
 lake env lean --root="$NOTES_ROOT" "$NOTES_ROOT/notes/Erdos559/audit/FixedRamseyHostAudit.lean"
 ```
+
+## Corrected deletion-layer scale and shared base
+
+`SteinerDeletionLayerRate` fixes the actual count of activated matching layers at half the expected matching supply, rounded down. The count fits the matching and edge budgets. At the exact cell activation rate, its sparse union probability still lies between the required powers.
+
+`SteinerDeletionPresent` and `SteinerDeletionPresentBudget` bound the available blocks and convert the absolute exceptional cap into the relative cap needed by the regional deletion argument. `SteinerRegionDeletionCells` supplies the resulting opposite-colour cells. The canonical packing and dense-event modules support this larger layer count and the adaptive choice of the cell width.
+
+`SteinerJointRobustBase.eventually_choose` fixes one base sample with matching coverage, edge and degree bounds, two-sided cut control, and the robust exceptional event. `exists_tolerances_eventually_choose_good` controls the two sparse ambient configurations simultaneously on that base.
+
+The 9 modules were checked individually with pinned Lean. Extend the preceding build in the following order. The audit script prints the axiom dependencies of the selected declarations.
+
+```bash
+for module in SteinerSelectedLayerHostRates SteinerAmbientAccuracy SteinerDeletionPresent \
+  SteinerDeletionPresentBudget SteinerRegionDeletionCells SteinerCanonicalHostPackingFromLayers \
+  SteinerCanonicalDenseEvents SteinerDeletionLayerRate SteinerJointRobustBase; do
+  lake env lean -j 1 --root="$NOTES_ROOT" -o "$NOTES_OUT/notes/Erdos559/$module.olean" \
+    "$NOTES_ROOT/notes/Erdos559/$module.lean" || exit 1
+done
+lake env lean -j 1 --root="$NOTES_ROOT" "$NOTES_ROOT/notes/Erdos559/audit/DeletionLayerScaleAudit.lean"
+```
