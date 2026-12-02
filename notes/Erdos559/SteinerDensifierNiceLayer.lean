@@ -90,10 +90,10 @@ theorem rich_side (D : Class V J) (blocks : J → Finset V) (labels : Finset J)
       _ ≤ ((richVertices D.members id U level).card:ℝ) := count
       _ = _ := congrArg (fun Z : Finset V => (Z.card : ℝ)) (rich_union D.members id U level).symm
 
-/-- A fixed nice layer contributes at least `β²m²p/32` actual unordered red
-edges between the indicated disjoint cells. Exactly this bound can be summed
-by `SteinerDensifierRedUnion.red_density`. -/
-theorem nice_layer_cut [Fintype V] (B : I → J → Finset V) (L : Finset I) (labels : I → Finset J)
+/-- A fixed sampling threshold may be smaller than the incidence threshold
+of the chosen partition. Each nice layer still contributes the edge bound
+at that fixed sampling threshold. -/
+theorem nice_layer_cut_at [Fintype V] (B : I → J → Finset V) (L : Finset I) (labels : I → Finset J)
     (matching : ∀ i∈L, ((labels i : Finset J):Set J).PairwiseDisjoint (B i))
     (A : Finset (I × Finset J)) (sub : A ⊆ cells L labels) (i : I) (hi : i∈L)
     (R : SimpleGraph V) (U W : Finset V) (disj : Disjoint U W)
@@ -101,8 +101,9 @@ theorem nice_layer_cut [Fintype V] (B : I → J → Finset V) (L : Finset I) (la
     (room : (threshold s : ℝ) ≤ (C':ℝ)/(12*t))
     {p α γ β : ℝ} (ha : 0 < α) (hg : 0 ≤ γ) (beta : β = γ/(3*α))
     (scale : (t:ℝ)*m = α*n) (nice : NiceLayer B labels A i R U W n m C' s β γ)
-    (sample : GoodSample B L labels p β m A) :
-    β^2*(m:ℝ)^2*p/32 ≤ (((R ⊓ layerGraph B A i).interedges U W).card:ℝ) := by
+    {βCut : ℝ} (cut_le : βCut ≤ β)
+    (sample : GoodSample B L labels p βCut m A) :
+    βCut^2*(m:ℝ)^2*p/32 ≤ (((R ⊓ layerGraph B A i).interedges U W).card:ℝ) := by
   obtain ⟨D,E,vd,ve,fd,fe,free⟩ := nice
   let c := (C':ℝ)/(12*t)
   let S := frequent D.members id U c
@@ -111,10 +112,12 @@ theorem nice_layer_cut [Fintype V] (B : I → J → Finset V) (L : Finset I) (la
   let Y (b : Finset V) := W ∩ b
   obtain ⟨sx,cx,lx⟩ := rich_side D (B i) (labels i) U ht hmU ha hg beta scale vd fd
   obtain ⟨sy,cy,ly⟩ := rich_side E (B i) (labels i) W ht hmW ha hg beta scale ve fe
-  have bad : ¬ SteinerDensifierLower.Bad B p β m i (S.biUnion X) (T.biUnion Y) A :=
-    fun h => sample ⟨i,hi,S.biUnion X,T.biUnion Y,disj.mono sx sy,⟨cx,cy,lx,ly⟩,h⟩
+  have enough : βCut * (m : ℝ) / 2 ≤ β * (m : ℝ) / 2 := by
+    exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right cut_le (Nat.cast_nonneg m)) (by norm_num)
+  have bad : ¬ SteinerDensifierLower.Bad B p βCut m i (S.biUnion X) (T.biUnion Y) A :=
+    fun h => sample ⟨i,hi,S.biUnion X,T.biUnion Y,disj.mono sx sy,⟨cx,cy,enough.trans lx,enough.trans ly⟩,h⟩
   refine red_layer_cut B L labels matching A sub i hi R U W S T X Y D.parent E.parent
-      (rich_disjoint D.members id U c vd.disjoint) (rich_disjoint E.members id W c ve.disjoint) ?_ ?_ sx sy p β m bad ?_
+      (rich_disjoint D.members id U c vd.disjoint) (rich_disjoint E.members id W c ve.disjoint) ?_ ?_ sx sy p βCut m bad ?_
   · intro a ha'
     have h := vd.parent_mem a (Finset.mem_filter.mp ha').1
     exact ⟨h.1,Finset.inter_subset_right.trans h.2⟩
@@ -127,5 +130,20 @@ theorem nice_layer_cut [Fintype V] (B : I → J → Finset V) (L : Finset I) (la
     have omitBlue := free a (Finset.mem_filter.mp ha').1 b (Finset.mem_filter.mp hb').1 ne on
     apply graph_red_half R (X a) (Y b) s hs (Nat.cast_le.mp ax) (Nat.cast_le.mp by')
     exact no_blue_mono omitBlue Finset.inter_subset_right Finset.inter_subset_right
+
+
+/-- The incidence and sampling thresholds agree in the paper's formulation. -/
+theorem nice_layer_cut [Fintype V] (B : I → J → Finset V) (L : Finset I) (labels : I → Finset J)
+    (matching : ∀ i∈L, ((labels i : Finset J):Set J).PairwiseDisjoint (B i))
+    (A : Finset (I × Finset J)) (sub : A ⊆ cells L labels) (i : I) (hi : i∈L)
+    (R : SimpleGraph V) (U W : Finset V) (disj : Disjoint U W)
+    {n m t C' s : ℕ} (hmU : U.card = m) (hmW : W.card = m) (ht : 0 < t) (hs : 0 < s)
+    (room : (threshold s : ℝ) ≤ (C':ℝ)/(12*t))
+    {p α γ β : ℝ} (ha : 0 < α) (hg : 0 ≤ γ) (beta : β = γ/(3*α))
+    (scale : (t:ℝ)*m = α*n) (nice : NiceLayer B labels A i R U W n m C' s β γ)
+    (sample : GoodSample B L labels p β m A) :
+    β^2*(m:ℝ)^2*p/32 ≤ (((R ⊓ layerGraph B A i).interedges U W).card:ℝ) :=
+  nice_layer_cut_at B L labels matching A sub i hi R U W disj hmU hmW ht hs room
+    ha hg beta scale nice le_rfl sample
 
 end SteinerDensifierNiceLayer

@@ -1,3 +1,5 @@
+import notes.Erdos559.SteinerDensifierRegularCells
+import notes.Erdos559.SteinerDeletionRegularCells
 import notes.Erdos559.SteinerMatchingLayerAlternatives
 import notes.Erdos559.SteinerRichMatchingLayer
 import notes.Erdos559.SteinerDensifierAlignment
@@ -99,3 +101,11 @@ import notes.Erdos559.SteinerConditionalLaw
 #print axioms SteinerMatchingLayerAlternatives.deletion_cores
 #print axioms SteinerMatchingLayerAlternatives.deletion_fraction
 #print axioms SteinerMatchingLayerAlternatives.choose_class_size
+#print axioms SteinerDensifierNiceLayer.nice_layer_cut_at
+#print axioms SteinerDensifierAlignment.aligned_cells_at
+#print axioms SteinerMatchingLayerAlternatives.deletion_trims
+#print axioms SteinerDeletionRegularCells.regular_cells
+#print axioms SteinerDeletionRegularCells.from_matching
+#print axioms SteinerDensifierRegularCells.lambda_le
+#print axioms SteinerDensifierRegularCells.regular_cells
+#print axioms SteinerDensifierRegularCells.from_matching

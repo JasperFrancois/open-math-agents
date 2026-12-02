@@ -67,9 +67,10 @@ theorem uniform {A : Type} [Fintype A] [Fintype V] (T : SimpleGraph A)
     exact Or.inl ⟨G, sub, many, data, parents, counts⟩
   · exact Or.inr cuts
 
-/-- Collect the retained cores across the deletion layers. Each original
-block is counted once when its labels belong to at most one layer. -/
-theorem deletion_cores [Fintype V] (B R : SimpleGraph V)
+/-- Collect whole-block trims across the deletion layers. Keeping each trim
+before restriction to the test set allows the same witness to be used in
+the block sampling argument. -/
+theorem deletion_trims [Fintype V] (B R : SimpleGraph V)
     (G : Finset I) (labels : I → Finset J) (W : J → Finset V)
     (S : Finset V) (γ ρ : ℝ) (C c : ℕ)
     (apart : (G : Set I).PairwiseDisjoint labels) (small : ρ ≤ γ / 16)
@@ -80,8 +81,9 @@ theorem deletion_cores [Fintype V] (B R : SimpleGraph V)
         ∀ j ∈ K, ∃ Z ⊆ S ∩ W j, (Z.card : ℝ) ≤ ρ * C ∧
           ¬∃ U ⊆ (S ∩ W j) \ Z, U.card = c ∧ B.IsClique (U : Set V)) :
     ∃ blocks ⊆ G.biUnion labels, (G.card : ℝ) * (γ * Fintype.card V) ≤ 4 * C * blocks.card ∧
-      ∃ core : J → Finset V, ∀ j ∈ blocks, core j ⊆ S ∩ W j ∧
-        γ * C / 16 ≤ ((core j).card : ℝ) ∧ Rᶜ.CliqueFreeOn (core j : Set V) c := by
+      ∃ trim : J → Finset V, ∀ j ∈ blocks, trim j ⊆ W j ∧
+        (((W j) \ trim j).card : ℝ) ≤ ρ * C ∧
+        γ * C / 16 ≤ ((S ∩ trim j).card : ℝ) ∧ Rᶜ.CliqueFreeOn (↑(S ∩ trim j) : Set V) c := by
   choose K incl enough trim using fun i : ↥G => cuts i.val i.property
   let J₀ : Finset ↥G := Finset.univ
   let blocks := J₀.biUnion K
@@ -99,8 +101,9 @@ theorem deletion_cores [Fintype V] (B R : SimpleGraph V)
     intro j hj
     obtain ⟨i, _, hj⟩ := Finset.mem_biUnion.mp hj
     exact Finset.mem_biUnion.mpr ⟨i.val, i.property, within hj⟩
-  have existsCore (j : J) : ∃ U : Finset V, j ∈ blocks → U ⊆ S ∩ W j ∧
-      γ * C / 16 ≤ (U.card : ℝ) ∧ Rᶜ.CliqueFreeOn (U : Set V) c := by
+  have existsTrim (j : J) : ∃ F : Finset V, j ∈ blocks → F ⊆ W j ∧
+      (((W j) \ F).card : ℝ) ≤ ρ * C ∧
+      γ * C / 16 ≤ ((S ∩ F).card : ℝ) ∧ Rᶜ.CliqueFreeOn (↑(S ∩ F) : Set V) c := by
     by_cases hj : j ∈ blocks
     · obtain ⟨i, _, hi⟩ := Finset.mem_biUnion.mp hj
       obtain ⟨Z, sub, bound, free⟩ := trim i j hi
@@ -112,7 +115,20 @@ theorem deletion_cores [Fintype V] (B R : SimpleGraph V)
       have shrunk : ρ * C ≤ γ * C / 16 := by
         simpa only [div_mul_eq_mul_div] using
           mul_le_mul_of_nonneg_right small (show (0 : ℝ) ≤ C by positivity)
-      refine ⟨U, fun _ => ⟨uSub, by linarith, ?_⟩⟩
+      let F := W j \ Z
+      have removed : W j \ F ⊆ Z := by
+        intro x hx
+        by_contra hn
+        obtain ⟨inW, outside⟩ := Finset.mem_sdiff.mp hx
+        exact outside (Finset.mem_sdiff.mpr ⟨inW, hn⟩)
+      have removedSize : (((W j) \ F).card : ℝ) ≤ (Z.card : ℝ) := by
+        exact_mod_cast Finset.card_le_card removed
+      have coreEq : S ∩ F = U := by
+        ext x
+        simp only [F, U, Finset.mem_inter, Finset.mem_sdiff, and_assoc]
+      refine ⟨F, fun _ => ⟨Finset.sdiff_subset, removedSize.trans bound, ?_⟩⟩
+      rw [coreEq]
+      refine ⟨by linarith, ?_⟩
       intro A hA clique
       apply free
       refine ⟨A, fun _ h => hA h, clique.2, ?_⟩
@@ -121,8 +137,31 @@ theorem deletion_cores [Fintype V] (B R : SimpleGraph V)
         (Finset.inter_subset_right (uSub (hA hx))) (Finset.inter_subset_right (uSub (hA hy))) ne)
         |>.resolve_left (((R.compl_adj x y).mp (clique.1 hx hy ne)).2)
     · exact ⟨∅, fun h => (hj h).elim⟩
-  choose core props using existsCore
-  exact ⟨blocks, area, size, core, props⟩
+  choose F props using existsTrim
+  exact ⟨blocks, area, size, F, props⟩
+
+/-- The portions of the trimmed blocks inside the test set. -/
+theorem deletion_cores [Fintype V] (B R : SimpleGraph V)
+    (G : Finset I) (labels : I → Finset J) (W : J → Finset V)
+    (S : Finset V) (γ ρ : ℝ) (C c : ℕ)
+    (apart : (G : Set I).PairwiseDisjoint labels) (small : ρ ≤ γ / 16)
+    (colored : ∀ i ∈ G, ∀ j ∈ labels i, ∀ ⦃x y⦄, x ∈ W j → y ∈ W j →
+      x ≠ y → R.Adj x y ∨ B.Adj x y)
+    (cuts : ∀ i ∈ G, ∃ K ⊆ rich (labels i) W S γ C,
+      γ * Fintype.card V ≤ 4 * C * K.card ∧
+        ∀ j ∈ K, ∃ Z ⊆ S ∩ W j, (Z.card : ℝ) ≤ ρ * C ∧
+          ¬∃ U ⊆ (S ∩ W j) \ Z, U.card = c ∧ B.IsClique (U : Set V)) :
+    ∃ blocks ⊆ G.biUnion labels, (G.card : ℝ) * (γ * Fintype.card V) ≤ 4 * C * blocks.card ∧
+      ∃ core : J → Finset V, ∀ j ∈ blocks, core j ⊆ S ∩ W j ∧
+        γ * C / 16 ≤ ((core j).card : ℝ) ∧ Rᶜ.CliqueFreeOn (core j : Set V) c := by
+  obtain ⟨blocks, sub, count, trim, props⟩ :=
+    deletion_trims B R G labels W S γ ρ C c apart small colored cuts
+  refine ⟨blocks, sub, count, fun j => S ∩ trim j, fun j hj => ?_⟩
+  obtain ⟨sub, _, size, free⟩ := props j hj
+  refine ⟨?_, size, free⟩
+  intro x hx
+  obtain ⟨hs, ht⟩ := Finset.mem_inter.mp hx
+  exact Finset.mem_inter.mpr ⟨hs, sub ht⟩
 
 /-- A majority of deletion layers supplies at least a `γ/8` fraction of
 all present blocks when the layers cover their labels. -/

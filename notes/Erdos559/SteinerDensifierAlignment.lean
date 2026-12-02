@@ -19,7 +19,7 @@ open SteinerDensifierAlternative SteinerDensifierIncidence SteinerAlignmentCount
 variable {V I J : Type*}
 
 set_option maxHeartbeats 600000 in
-theorem aligned_cells [Fintype V] [Nonempty J]
+theorem aligned_cells_at [Fintype V] [Nonempty J]
     (W : I → J → Finset V) (labels : I → Finset J)
     (L G : Finset I) (subG : G⊆L) (major : L.card≤2*G.card)
     (A : Finset (I × Finset J)) (subA : A⊆SteinerLayerCoupling.cells L labels)
@@ -42,12 +42,13 @@ theorem aligned_cells [Fintype V] [Nonempty J]
     (miss : ((SteinerAlignmentRates.exceptional T good).card:ℝ) ≤
       ((γ/(3*α))*T.card/2)^21/(2*(Nat.factorial 21:ℝ)))
     (room : (SteinerBicliqueDensity.threshold s:ℝ) ≤ (c:ℝ)/(12*T.card))
-    (sample : SteinerDensifierRedSampling.GoodOutcome W L labels p (γ/(3*α)) m A)
+    {βCut : ℝ} (cut_le : βCut ≤ γ/(3*α))
+    (sample : SteinerDensifierRedSampling.GoodOutcome W L labels p βCut m A)
     (colored : ∀ i∈G, ∀ a b : Finset V, ∀ h∈labels i, ∀ l∈labels i,
       a ⊆ W i h → b ⊆ W i l → h≠l → (i,{h,l})∈A →
       ∀ x∈a,∀ y∈b,R.Adj x y ∨ B.Adj x y) :
     ∃ S∈good, S.card=21 ∧ ∀ X∈S, ∀ Y∈S, X≠Y →
-      SteinerDensifierRed.paperTau q γ α*SteinerUnionRate.unionRate L.card p ≤
+      SteinerDensifierRed.paperLambda q γ α*βCut^2*SteinerUnionRate.unionRate L.card p/320 ≤
         SparsePairs.density (R ⊓ SteinerLayerCuts.graph W A) X Y := by
   let β := γ/(3*α)
   have βp : 0<β := div_pos γp (by positivity)
@@ -128,9 +129,12 @@ theorem aligned_cells [Fintype V] [Nonempty J]
   refine ⟨S,hS,Ssize,?_⟩
   intro X hx Y hy xy
   have tpos : 0<T.card := Finset.card_pos.mpr ⟨X,SinT hx⟩
-  apply SteinerDensifierRed.after_alignment W L labels matching A subA m hp hp1 αp γp.le
-    (Nat.cast_nonneg q) sample R X Y (cellApart (SinT hx) (SinT hy) xy)
-    (cellSize X (SinT hx)) (cellSize Y (SinT hy)) hm T.card c s tpos hs room scale K Ksub Klower
+  have clean : SteinerDensifierNiceLayer.GoodSample W L labels p βCut m A := by
+    rintro ⟨i,hi,U,V,disj,qual,bad⟩
+    exact sample.2 i hi U V disj qual bad
+  apply SteinerDensifierRedUnion.red_density W A L K Ksub R X Y sample.1 (by decide)
+    m hm (cellSize X (SinT hx)) (cellSize Y (SinT hy))
+    (by unfold SteinerDensifierRed.paperLambda; positivity) hp hp1 Klower
   intro i hi
   obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp hi
   obtain ⟨E,_,e,works⟩ := SteinerAlignmentRates.witnesses (Finset.univ : Finset ↥G) Q allowed good S hj
@@ -141,7 +145,49 @@ theorem aligned_cells [Fintype V] [Nonempty J]
     (show X∈allowed j a.val by simpa only [a,Equiv.apply_symm_apply] using works a)).2
   have fy : β*m≤((Y∩zone j b.val).card:ℝ) := (Finset.mem_filter.mp
     (show Y∈allowed j b.val by simpa only [b,Equiv.apply_symm_apply] using works b)).2
-  exact SteinerDensifierInterface.niceLayer (data j) W labels A j.val (parents j)
+  have nice := SteinerDensifierInterface.niceLayer (data j) W labels A j.val (parents j)
     R X Y a.val b.val ne (counts j) mass fx fy (colored j.val j.property)
+  exact SteinerDensifierNiceLayer.nice_layer_cut_at W L labels matching A subA j.val
+    (subG j.property) R X Y (cellApart (SinT hx) (SinT hy) xy)
+    (cellSize X (SinT hx)) (cellSize Y (SinT hy)) tpos hs room αp γp.le rfl scale nice cut_le clean
+
+
+/-- The paper's density constant when the partition and sampling thresholds agree. -/
+theorem aligned_cells [Fintype V] [Nonempty J]
+    (W : I → J → Finset V) (labels : I → Finset J)
+    (L G : Finset I) (subG : G⊆L) (major : L.card≤2*G.card)
+    (A : Finset (I × Finset J)) (subA : A⊆SteinerLayerCoupling.cells L labels)
+    (matching : ∀ i∈L, ((labels i : Finset J):Set J).PairwiseDisjoint (W i))
+    (B R : SimpleGraph V) (region : Finset V) (c s q r m : ℕ)
+    (data : ↥G → Densifier B region c s q)
+    (parents : ∀ i, ∀ P∈(data i).pool, ∃ j∈labels i.val, P⊆W i.val j)
+    (counts : ∀ i j, ((data i).groups j).card=r)
+    (T : Finset (Finset V)) (good : Finset (Finset (Finset V)))
+    (nonempty : good.Nonempty) (valid : good⊆T.powersetCard 21)
+    (cellApart : (T : Set (Finset V)).PairwiseDisjoint id)
+    (cellSize : ∀ X∈T, X.card=m)
+    (hm : 0 < m) (hs : 0 < s) (hq : 42 ≤ q)
+    {α γ p : ℝ} (αp : 0<α) (γp : 0<γ) (hp : 0≤p) (hp1 : p≤1)
+    (scale : (T.card:ℝ)*m=α*(Fintype.card V))
+    (mass : (r:ℝ)*c=γ*(Fintype.card V))
+    (classLoss : ∀ i j,
+      ((((data i).groups j).biUnion id \ T.biUnion id).card:ℝ) ≤ (γ/(3*α))*T.card*m)
+    (βsmall : γ/(3*α)≤1) (many : 42≤(γ/(3*α))*T.card)
+    (miss : ((SteinerAlignmentRates.exceptional T good).card:ℝ) ≤
+      ((γ/(3*α))*T.card/2)^21/(2*(Nat.factorial 21:ℝ)))
+    (room : (SteinerBicliqueDensity.threshold s:ℝ) ≤ (c:ℝ)/(12*T.card))
+    (sample : SteinerDensifierRedSampling.GoodOutcome W L labels p (γ/(3*α)) m A)
+    (colored : ∀ i∈G, ∀ a b : Finset V, ∀ h∈labels i, ∀ l∈labels i,
+      a ⊆ W i h → b ⊆ W i l → h≠l → (i,{h,l})∈A →
+      ∀ x∈a,∀ y∈b,R.Adj x y ∨ B.Adj x y) :
+    ∃ S∈good, S.card=21 ∧ ∀ X∈S, ∀ Y∈S, X≠Y →
+      SteinerDensifierRed.paperTau q γ α*SteinerUnionRate.unionRate L.card p ≤
+        SparsePairs.density (R ⊓ SteinerLayerCuts.graph W A) X Y := by
+  obtain ⟨S, hS, hsize, red⟩ := aligned_cells_at W labels L G subG major A subA matching
+    B R region c s q r m data parents counts T good nonempty valid cellApart cellSize hm hs hq
+    αp γp hp hp1 scale mass classLoss βsmall many miss room le_rfl sample colored
+  exact ⟨S, hS, hsize, fun X hx Y hy xy =>
+    (SteinerDensifierRed.paper_bound (Nat.cast_nonneg q) αp
+      (SteinerDensifierRed.rate_nonneg L.card hp hp1)).trans (red X hx Y hy xy)⟩
 
 end SteinerDensifierAlignment
