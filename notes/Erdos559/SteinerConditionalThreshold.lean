@@ -63,13 +63,13 @@ theorem eventual_thresholds {S : Type*} {l : Filter S} (n : S → ℕ) (H r h M 
 /-- For the paper's rates, `H = κ u n²` with `u = 1-(1-p)^z` and
 `p = log(n)/n`. The two threshold inequalities use the same fixed `eta ν`.
 Positivity of the cut scale follows from growth and the lower layer count. -/
-theorem along {S : Type*} {l : Filter S} (n z : S → ℕ) (q M : S → ℝ)
+theorem along_window {S : Type*} {l : Filter S} (n z : S → ℕ) (q M : S → ℝ)
     (grow : Tendsto n l atTop) {C : ℕ} (hC : 0 < C)
-    {k K δ κ ν : ℝ} (hk : 0 < k) (hK : 0 ≤ K) (hδ : 0 ≤ δ) (hδ1 : δ < 1/10)
+    {k K δlo δhi κ ν : ℝ} (hk : 0 < k) (hK : 0 ≤ K) (hδlo : 0 ≤ δlo) (hδhi : δhi < 1/10)
     (hκ : 0 < κ) (hν : 0 < ν) (hq : ∀ j, 0 ≤ q j) (hq1 : ∀ j, q j ≤ 1)
     (activation : ∀ j, rate (n j) = unionRate (C^2) (q j))
-    (lower : ∀ᶠ j in l, k*(n j:ℝ)^(1/2+δ:ℝ) ≤ z j)
-    (upper : ∀ᶠ j in l, (z j:ℝ) ≤ K*(n j:ℝ)^(1/2+δ:ℝ))
+    (lower : ∀ᶠ j in l, k*(n j:ℝ)^(1/2+δlo:ℝ) ≤ z j)
+    (upper : ∀ᶠ j in l, (z j:ℝ) ≤ K*(n j:ℝ)^(1/2+δhi:ℝ))
     (overlap : ∀ᶠ j in l, M j ≤ 4*(n j:ℝ)^(3/2:ℝ)) :
     let p := fun j => rate (n j)
     let u := fun j => unionRate (z j) (p j)
@@ -82,7 +82,7 @@ theorem along {S : Type*} {l : Filter S} (n z : S → ℕ) (q M : S → ℝ)
   let p := fun j => rate (n j)
   let u := fun j => unionRate (z j) (p j)
   let H := fun j => κ*u j*(n j:ℝ)^2
-  obtain ⟨rhs, unions, _, tiny, small⟩ := SteinerConditionalRate.along n z q grow hC hk hK hδ hδ1
+  obtain ⟨rhs, unions, _, tiny, small⟩ := SteinerConditionalRate.along_window n z q grow hC hk hK hδlo hδhi
     hq hq1 activation lower upper
   have pos : ∀ᶠ j in l, 0 < H j := by
     filter_upwards [grow.eventually_ge_atTop 2, lower] with j hj hz
@@ -100,5 +100,24 @@ theorem along {S : Type*} {l : Filter S} (n z : S → ℕ) (q M : S → ℝ)
       hν pos rhs unions _ _ overlap
   · exact scale tiny
   · exact scale small
+
+/-- The common-exponent specialization of the window bound. -/
+theorem along {S : Type*} {l : Filter S} (n z : S → ℕ) (q M : S → ℝ)
+    (grow : Tendsto n l atTop) {C : ℕ} (hC : 0 < C)
+    {k K δ κ ν : ℝ} (hk : 0 < k) (hK : 0 ≤ K) (hδ : 0 ≤ δ) (hδ1 : δ < 1/10)
+    (hκ : 0 < κ) (hν : 0 < ν) (hq : ∀ j, 0 ≤ q j) (hq1 : ∀ j, q j ≤ 1)
+    (activation : ∀ j, rate (n j) = unionRate (C^2) (q j))
+    (lower : ∀ᶠ j in l, k*(n j:ℝ)^(1/2+δ:ℝ) ≤ z j)
+    (upper : ∀ᶠ j in l, (z j:ℝ) ≤ K*(n j:ℝ)^(1/2+δ:ℝ))
+    (overlap : ∀ᶠ j in l, M j ≤ 4*(n j:ℝ)^(3/2:ℝ)) :
+    let p := fun j => rate (n j)
+    let u := fun j => unionRate (z j) (p j)
+    let H := fun j => κ*u j*(n j:ℝ)^2
+    let r := fun j => q j/p j
+    let h := fun j => unionRate (z j) (q j)/u j
+    ∀ᶠ j in l, 0 < H j ∧
+      eta ν*r j + |r j-h j| + 2*M j/H j ≤ ν*h j ∧
+      6*(C:ℝ)^2*(n j:ℝ)*(Real.log 4+1) ≤ (eta ν)^2*(r j*H j) :=
+  along_window n z q M grow hC hk hK hδ hδ1 hκ hν hq hq1 activation lower upper overlap
 
 end SteinerConditionalThreshold

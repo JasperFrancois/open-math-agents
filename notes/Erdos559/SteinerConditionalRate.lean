@@ -74,12 +74,12 @@ theorem scaled_sum_grows {S : Type*} {l : Filter S} (n z : S → ℕ) (grow : Te
     _ ≤ _ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right half (rate_mem _).1)
       (Real.rpow_nonneg pos.le _)
 
-theorem along {S : Type*} {l : Filter S} (n z : S → ℕ) (q : S → ℝ) (grow : Tendsto n l atTop)
-    {C : ℕ} (hC : 0 < C) {k K δ : ℝ} (hk : 0 < k) (hK : 0 ≤ K) (hδ : 0 ≤ δ) (hδ1 : δ < 1/10)
+theorem along_window {S : Type*} {l : Filter S} (n z : S → ℕ) (q : S → ℝ) (grow : Tendsto n l atTop)
+    {C : ℕ} (hC : 0 < C) {k K δlo δhi : ℝ} (hk : 0 < k) (hK : 0 ≤ K) (hδlo : 0 ≤ δlo) (hδhi : δhi < 1/10)
     (hq : ∀ j, 0 ≤ q j) (hq1 : ∀ j, q j ≤ 1)
     (activation : ∀ j, rate (n j) = unionRate (C^2) (q j))
-    (lower : ∀ᶠ j in l, k*(n j:ℝ)^(1/2+δ:ℝ) ≤ z j)
-    (upper : ∀ᶠ j in l, (z j:ℝ) ≤ K*(n j:ℝ)^(1/2+δ:ℝ)) :
+    (lower : ∀ᶠ j in l, k*(n j:ℝ)^(1/2+δlo:ℝ) ≤ z j)
+    (upper : ∀ᶠ j in l, (z j:ℝ) ≤ K*(n j:ℝ)^(1/2+δhi:ℝ)) :
     let p := fun j => rate (n j)
     let u := fun j => unionRate (z j) (p j)
     let v := fun j => unionRate (z j) (q j)
@@ -99,7 +99,7 @@ theorem along {S : Type*} {l : Filter S} (n z : S → ℕ) (q : S → ℝ) (grow
     simpa only [p,c,Nat.cast_pow] using single_ratio n q grow bp hq hq1 activation
   have pq (j) : q j ≤ p j := (single_le_union _ bp (hq j) (hq1 j)).trans_eq (activation j).symm
   have sp : Tendsto (fun j => (z j:ℝ)*p j) l (𝓝 0) :=
-    sum_rate_tendsto_zero n z grow hK (by linarith : δ<1/2) upper
+    sum_rate_tendsto_zero n z grow hK (by linarith : δhi<1/2) upper
   have sq : Tendsto (fun j => (z j:ℝ)*q j) l (𝓝 0) :=
     squeeze_zero' (Eventually.of_forall fun j => mul_nonneg (Nat.cast_nonneg _) (hq j))
       (Eventually.of_forall fun j => mul_le_mul_of_nonneg_left (pq j) (Nat.cast_nonneg _)) sp
@@ -132,7 +132,7 @@ theorem along {S : Type*} {l : Filter S} (n z : S → ℕ) (q : S → ℝ) (grow
     exact Eventually.of_forall fun _ => rfl
   have shrink : ∀ᶠ j in l, (1/2:ℝ) ≤ u j / ((z j:ℝ)*p j) :=
     (den.eventually (Ioi_mem_nhds (by norm_num : (1/2:ℝ)<1))).mono fun _ h => le_of_lt h
-  have grow0 := scaled_sum_grows n z grow hk hδ lower
+  have grow0 := scaled_sum_grows n z grow hk hδlo lower
   have growU : Tendsto (fun j => (n j:ℝ)^(1/2:ℝ)*u j) l atTop := by
     apply tendsto_atTop_mono' l _ (grow0.const_mul_atTop (by norm_num : (0:ℝ)<1/2))
     filter_upwards [pos,shrink] with j hj shrunk
@@ -163,5 +163,22 @@ theorem along {S : Type*} {l : Filter S} (n z : S → ℕ) (q : S → ℝ) (grow
     apply div_le_div_of_nonneg_right _ (mul_nonneg up (sq_nonneg _))
     simpa only [Real.rpow_one] using
       Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hn : (1:ℝ) ≤ n j) (by norm_num : (1:ℝ) ≤ 3/2)
+
+/-- The common-exponent specialization of the window bound. -/
+theorem along {S : Type*} {l : Filter S} (n z : S → ℕ) (q : S → ℝ) (grow : Tendsto n l atTop)
+    {C : ℕ} (hC : 0 < C) {k K δ : ℝ} (hk : 0 < k) (hK : 0 ≤ K) (hδ : 0 ≤ δ) (hδ1 : δ < 1/10)
+    (hq : ∀ j, 0 ≤ q j) (hq1 : ∀ j, q j ≤ 1)
+    (activation : ∀ j, rate (n j) = unionRate (C^2) (q j))
+    (lower : ∀ᶠ j in l, k*(n j:ℝ)^(1/2+δ:ℝ) ≤ z j)
+    (upper : ∀ᶠ j in l, (z j:ℝ) ≤ K*(n j:ℝ)^(1/2+δ:ℝ)) :
+    let p := fun j => rate (n j)
+    let u := fun j => unionRate (z j) (p j)
+    let v := fun j => unionRate (z j) (q j)
+    Tendsto (fun j => q j / p j) l (𝓝 (1/(C:ℝ)^2)) ∧
+    Tendsto (fun j => v j / u j) l (𝓝 (1/(C:ℝ)^2)) ∧
+    Tendsto (fun j => (q j / p j) / (v j / u j)) l (𝓝 1) ∧
+    Tendsto (fun j => (n j:ℝ)^(3/2:ℝ) / (u j*(n j:ℝ)^2)) l (𝓝 0) ∧
+    Tendsto (fun j => (n j:ℝ) / (u j*(n j:ℝ)^2)) l (𝓝 0) :=
+  along_window n z q grow hC hk hK hδ hδ1 hq hq1 activation lower upper
 
 end SteinerConditionalRate

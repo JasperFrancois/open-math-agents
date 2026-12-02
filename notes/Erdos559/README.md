@@ -200,3 +200,30 @@ for module in SteinerSparseAmbient SteinerSparseAmbientRates SteinerAmbientMonot
 done
 lake env lean --root="$NOTES_ROOT" "$NOTES_ROOT/notes/Erdos559/audit/TaggedAmbientAndColourAudit.lean"
 ```
+
+## Fixed host selection and the two cell extractors
+
+`SteinerJointBasePacking.eventually_choose` selects a first-stage base with the edge budget, matching coverage, two-sided cut control and conditional thinning guarantee. `SteinerAffineFinDesign` supplies the exact affine pair design on `Fin (C^d)`. `SteinerCanonicalHostPacking.of_witness` preserves the chosen base, layer count and edge budget while putting the layers on the canonical activation space.
+
+`SteinerSelectedLayerHost.choose` fixes one dense activation before the colouring and obtains a compatible sparse draw for each colour of every colouring. Its inputs are the dense, sparse and conditional failure bounds. The matching-layer event and edge budget live on that same activation space. The conditional transfer estimate now accepts distinct lower and upper powers for the rounded layer count.
+
+`SteinerBothColourExtraction.extract_both` and `SteinerDeficientExtraction.extract_deficient` give the precise cell data used by the embedding. The former uses the verified team equipartition and the latter joins the densifier and deletion alternatives with their corresponding sparse draws. The remaining work is to instantiate the finite density, activation and width conditions together over growing affine hosts.
+
+The supplementary audit checks 63 declarations in 21 modules. Set `SPARSE_ROOT` to a checkout of the exact team commit and build its two contribution modules into the shared Lean output before compiling the new adapters. [Pinned team sparse regularity source](https://github.com/brennanmceachran/open-math-agents/tree/bcb6aaffe424e45f372ff32a368ebe05e5b8a9aa/contributions/Erdos559)
+
+```bash
+for module in SparseRegularity SparseRegularCells; do
+  lake env lean --root="$SPARSE_ROOT" -o "$NOTES_OUT/contributions/Erdos559/$module.olean" \
+    "$SPARSE_ROOT/contributions/Erdos559/$module.lean" || exit 1
+done
+for module in SteinerTaggedCountBounds SteinerDenseLayerEvents SteinerFixedHostBudget \
+  SteinerBothColourExtraction SteinerTeamBaseEquipartition SteinerTeamRegionCells \
+  SteinerRegularityExtension SteinerDeficientExtraction SteinerWidthBudget \
+  SteinerBaseRateWindow SteinerJointBasePacking SteinerAffineFinDesign \
+  SteinerCanonicalMatchingLayers SteinerCanonicalLayerMonoEvent SteinerLocalLayerUniverse \
+  SteinerCanonicalHostPacking SteinerNestedCellAmbient SteinerSelectedLayerHost; do
+  lake env lean --root="$NOTES_ROOT" -o "$NOTES_OUT/notes/Erdos559/$module.olean" \
+    "$NOTES_ROOT/notes/Erdos559/$module.lean" || exit 1
+done
+lake env lean --root="$NOTES_ROOT" "$NOTES_ROOT/notes/Erdos559/audit/FixedRamseyHostAudit.lean"
+```

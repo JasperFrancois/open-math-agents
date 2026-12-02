@@ -334,19 +334,19 @@ open Filter SteinerLayerCoupling SteinerLayerMultiplicity SteinerLayerUniformRat
   SteinerProjectedCutTail in
 /-- The conditional tail is eventually uniform in the activation and the
 colouring because the threshold can use the deterministic maximum loss. -/
-theorem eventually_uniform_transfer {S : Type*} {l : Filter S}
+theorem eventually_uniform_transfer_window {S : Type*} {l : Filter S}
     (I J V : S → Type*) [∀ a, Fintype (V a)]
     (B : ∀ a, I a → J a → Finset (V a)) (L : ∀ a, Finset (I a))
     (labels : ∀ a, I a → Finset (J a))
     (matching : ∀ a, ∀ i ∈ L a, ((labels a i : Finset (J a)) : Set (J a)).PairwiseDisjoint (B a i))
     {C : ℕ} (hC : 0 < C) (size : ∀ a, ∀ i ∈ L a, ∀ j ∈ labels a i, (B a i j).card = C)
     (q : S → ℝ) (grow : Tendsto (fun a => Fintype.card (V a)) l atTop)
-    {k K δ ε γ μ η : ℝ} (hk : 0 < k) (hK : 0 ≤ K) (hδ : 0 ≤ δ) (hδ1 : δ < 1/10)
+    {k K δlo δhi ε γ μ η : ℝ} (hk : 0 < k) (hK : 0 ≤ K) (hδlo : 0 ≤ δlo) (hδhi : δhi < 1/10)
     (hμ : 0 < μ) (hε : 0 < ε) (hε1 : ε ≤ 1) (gap : ε < γ) (hη : η ≤ 1) (scale : η ≤ μ)
     (hq : ∀ a, 0 ≤ q a) (hq1 : ∀ a, q a ≤ 1)
     (activation : ∀ a, rate (Fintype.card (V a)) = unionRate (C^2) (q a))
-    (lower : ∀ᶠ a in l, k*(Fintype.card (V a):ℝ)^(1/2+δ:ℝ) ≤ (L a).card)
-    (upper : ∀ᶠ a in l, ((L a).card:ℝ) ≤ K*(Fintype.card (V a):ℝ)^(1/2+δ:ℝ)) :
+    (lower : ∀ᶠ a in l, k*(Fintype.card (V a):ℝ)^(1/2+δlo:ℝ) ≤ (L a).card)
+    (upper : ∀ᶠ a in l, ((L a).card:ℝ) ≤ K*(Fintype.card (V a):ℝ)^(1/2+δhi:ℝ)) :
     ∀ᶠ a in l, ∀ A ⊆ cells (L a) (labels a),
       ((repeatedEdges (B a) (L a) A).card:ℝ) ≤ (Fintype.card (V a):ℝ)^(3/2:ℝ) →
       (∀ e : Sym2 (V a), (hits (B a) (L a) A e).card ≤ 5) →
@@ -361,7 +361,7 @@ theorem eventually_uniform_transfer {S : Type*} {l : Filter S}
   let ν := ε/2
   have κ0 : 0 < κ := mul_pos (mul_pos (sub_pos.mpr gap) (pow_pos hε 2)) (pow_pos hμ 2)
   have ν0 : 0 < ν := by dsimp [ν]; positivity
-  have thresholds := SteinerConditionalThreshold.along n z q M grow hC hk hK hδ hδ1
+  have thresholds := SteinerConditionalThreshold.along_window n z q M grow hC hk hK hδlo hδhi
     κ0 ν0 hq hq1 activation lower upper (Eventually.of_forall fun _ => le_rfl)
   filter_upwards [thresholds,grow.eventually_ge_atTop 2,lower] with a budget order low
   intro A hA dup cap host R
@@ -398,5 +398,29 @@ theorem eventually_uniform_transfer {S : Type*} {l : Filter S}
     (SteinerConditionalThreshold.eta_bounds ν0).1 (SteinerConditionalThreshold.eta_bounds ν0).2.1
     H0 transferBudget budget.2.2
 
-end SteinerColourDependentSelection
+open Filter SteinerLayerCoupling SteinerLayerMultiplicity SteinerLayerUniformRates SteinerUnionRate
+  SteinerProjectedCutTail in
+/-- The common-exponent specialization of the window bound. -/
+theorem eventually_uniform_transfer {S : Type*} {l : Filter S}
+    (I J V : S → Type*) [∀ a, Fintype (V a)]
+    (B : ∀ a, I a → J a → Finset (V a)) (L : ∀ a, Finset (I a))
+    (labels : ∀ a, I a → Finset (J a))
+    (matching : ∀ a, ∀ i ∈ L a, ((labels a i : Finset (J a)) : Set (J a)).PairwiseDisjoint (B a i))
+    {C : ℕ} (hC : 0 < C) (size : ∀ a, ∀ i ∈ L a, ∀ j ∈ labels a i, (B a i j).card = C)
+    (q : S → ℝ) (grow : Tendsto (fun a => Fintype.card (V a)) l atTop)
+    {k K δ ε γ μ η : ℝ} (hk : 0 < k) (hK : 0 ≤ K) (hδ : 0 ≤ δ) (hδ1 : δ < 1/10)
+    (hμ : 0 < μ) (hε : 0 < ε) (hε1 : ε ≤ 1) (gap : ε < γ) (hη : η ≤ 1) (scale : η ≤ μ)
+    (hq : ∀ a, 0 ≤ q a) (hq1 : ∀ a, q a ≤ 1)
+    (activation : ∀ a, rate (Fintype.card (V a)) = unionRate (C^2) (q a))
+    (lower : ∀ᶠ a in l, k*(Fintype.card (V a):ℝ)^(1/2+δ:ℝ) ≤ (L a).card)
+    (upper : ∀ᶠ a in l, ((L a).card:ℝ) ≤ K*(Fintype.card (V a):ℝ)^(1/2+δ:ℝ)) :
+    ∀ᶠ a in l, ∀ A ⊆ cells (L a) (labels a),
+      ((repeatedEdges (B a) (L a) A).card:ℝ) ≤ (Fintype.card (V a):ℝ)^(3/2:ℝ) →
+      (∀ e : Sym2 (V a), (hits (B a) (L a) A e).card ≤ 5) →
+      SteinerLayerRegularityTransfer.UpperUniform (B a) (L a) A (rate (Fintype.card (V a))) η →
+      ∀ R : SimpleGraph (V a),
+        SteinerLayerRegularityTransfer.failureMass (B a) (L a) A R (q a) ε γ μ ≤
+          2*Real.exp (-(Fintype.card (V a):ℝ)) :=
+  eventually_uniform_transfer_window I J V B L labels matching hC size q grow hk hK hδ hδ1 hμ hε hε1 gap hη scale hq hq1 activation lower upper
 
+end SteinerColourDependentSelection

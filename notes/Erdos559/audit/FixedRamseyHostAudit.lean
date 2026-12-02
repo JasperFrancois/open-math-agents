@@ -1,0 +1,87 @@
+import notes.Erdos559.SteinerConditionalRate
+import notes.Erdos559.SteinerConditionalThreshold
+import notes.Erdos559.SteinerColourDependentSelection
+import notes.Erdos559.SteinerTaggedCountBounds
+import notes.Erdos559.SteinerDenseLayerEvents
+import notes.Erdos559.SteinerFixedHostBudget
+import notes.Erdos559.SteinerBothColourExtraction
+import notes.Erdos559.SteinerTeamBaseEquipartition
+import notes.Erdos559.SteinerTeamRegionCells
+import notes.Erdos559.SteinerRegularityExtension
+import notes.Erdos559.SteinerDeficientExtraction
+import notes.Erdos559.SteinerWidthBudget
+import notes.Erdos559.SteinerBaseRateWindow
+import notes.Erdos559.SteinerJointBasePacking
+import notes.Erdos559.SteinerAffineFinDesign
+import notes.Erdos559.SteinerCanonicalMatchingLayers
+import notes.Erdos559.SteinerCanonicalLayerMonoEvent
+import notes.Erdos559.SteinerLocalLayerUniverse
+import notes.Erdos559.SteinerCanonicalHostPacking
+import notes.Erdos559.SteinerNestedCellAmbient
+import notes.Erdos559.SteinerSelectedLayerHost
+
+/-! Kernel axiom audit for the fixed-host selection and both colour extractors. -/
+
+#print axioms SteinerConditionalRate.along_window
+#print axioms SteinerConditionalRate.along
+#print axioms SteinerConditionalThreshold.along_window
+#print axioms SteinerConditionalThreshold.along
+#print axioms SteinerColourDependentSelection.eventually_uniform_transfer_window
+#print axioms SteinerColourDependentSelection.eventually_uniform_transfer
+#print axioms SteinerTaggedCountBounds.tag_rate_mem
+#print axioms SteinerTaggedCountBounds.eventually_count_bounds
+#print axioms SteinerDenseLayerEvents.Good.multiplicity
+#print axioms SteinerDenseLayerEvents.failure_union
+#print axioms SteinerDenseLayerEvents.failure_tends_to_zero
+#print axioms SteinerFixedHostBudget.Packing.base_le
+#print axioms SteinerFixedHostBudget.Packing.layer_le
+#print axioms SteinerFixedHostBudget.Packing.thin_le
+#print axioms SteinerFixedHostBudget.eventually_failure_bound
+#print axioms SteinerFixedHostBudget.failure_union_bound
+#print axioms SteinerFixedHostBudget.eventually_exists_packing
+#print axioms SteinerFixedHostBudget.eventually_scaled_edgeBound
+#print axioms SteinerBothColourExtraction.choose_base_with_window
+#print axioms SteinerBothColourExtraction.sparse_cells
+#print axioms SteinerBothColourExtraction.extracted
+#print axioms SteinerBothColourExtraction.extract_both
+#print axioms SteinerTeamBaseEquipartition.base_partition
+#print axioms SteinerTeamRegionCells.region_cells
+#print axioms SteinerRegularityExtension.extend_and_index
+#print axioms SteinerDeficientExtraction.dense_or_deletion
+#print axioms SteinerDeficientExtraction.deletion_dense
+#print axioms SteinerDeficientExtraction.extract_deficient
+#print axioms SteinerWidthBudget.armScale_pos
+#print axioms SteinerWidthBudget.density_of_standard
+#print axioms SteinerWidthBudget.eventually_width_budget
+#print axioms SteinerWidthBudget.exists_late_constants
+#print axioms SteinerWidthBudget.inherited_accuracy_le_third
+#print axioms SteinerWidthBudget.exists_order_multiplier
+#print axioms SteinerBaseRateWindow.finite_bounds
+#print axioms SteinerBaseRateWindow.probability_mem_open
+#print axioms SteinerBaseRateWindow.base_rate_mem
+#print axioms SteinerBaseRateWindow.exact_block_activation
+#print axioms SteinerBaseRateWindow.eventually_rate_window
+#print axioms SteinerJointBasePacking.choose
+#print axioms SteinerJointBasePacking.eventually_thresholds
+#print axioms SteinerJointBasePacking.eventually_choose
+#print axioms SteinerAffineFinDesign.relabel_design
+#print axioms SteinerAffineFinDesign.relabel_uniform
+#print axioms SteinerAffineFinDesign.prime_power_design
+#print axioms SteinerCanonicalMatchingLayers.reindex
+#print axioms SteinerCanonicalMatchingLayers.ground_eq_cells
+#print axioms SteinerCanonicalMatchingLayers.dense_failure_mass_eq
+#print axioms SteinerCanonicalLayerMonoEvent.whp_eventMass
+#print axioms SteinerCanonicalLayerMonoEvent.raw_eq
+#print axioms SteinerCanonicalLayerMonoEvent.layer_eq
+#print axioms SteinerCanonicalLayerMonoEvent.layer_le_host
+#print axioms SteinerLocalLayerUniverse.localUniversal
+#print axioms SteinerCanonicalHostPacking.of_witness
+#print axioms SteinerCanonicalHostPacking.Reindexed.tagCount
+#print axioms SteinerCanonicalHostPacking.Reindexed.activations_eq
+#print axioms SteinerCanonicalHostPacking.eventually_mono_budget
+#print axioms SteinerNestedCellAmbient.good_mono
+#print axioms SteinerNestedCellAmbient.failure_antitone
+#print axioms SteinerNestedCellAmbient.conditional_mono
+#print axioms SteinerNestedCellAmbient.conditional_failure_antitone
+#print axioms SteinerSelectedLayerHost.choose
+#print axioms SteinerSelectedLayerHost.ramsey_of_callbacks
