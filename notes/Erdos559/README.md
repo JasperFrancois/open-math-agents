@@ -4,6 +4,7 @@ These modules formalize parts of Draganić and Petrova’s proof of the size-Ram
 
 | Paper step | Checked result |
 | --- | --- |
+| Lemma 3.8 and Theorem 3.11 | `SteinerRegularTrimming.trim_21` trims all 21 cells together, retaining at least three quarters of every cell, quantitative cross-degree and regularity. `SteinerCycleColors.ten` assigns ten labels so vertices at distance one or two use different labels. `SteinerCycleReserve.fallback_bound` bounds reserve-cell use from a uniform upper cut bound and the multiplicity of the anchors. |
 | Lemma 5.3 | `SteinerUpperUniform` bounds the chance that any large disjoint cut is too dense. It also gives a two-sided bound of `2 * exp (-n)` when `p*n ≥ 6*C²*(log 4 + 1)/γ⁴`. |
 | Lemmas 5.4, 5.6 and 5.7 | `SteinerSampling` proves the total edge budget, the exact independent-edge graph law after thinning, and the conditional probability of retaining a given edge. It also constructs designs on finite affine spaces. |
 | Lemma 5.8 | `SteinerEquipartition.lemma58` gives the trimming result for Mathlib equipartitions under explicit parameter inequalities. |
@@ -90,7 +91,8 @@ for module in SteinerBlueOrMultipartite SteinerMonochromaticTree SteinerLayerMon
   SteinerBluePacking SteinerDensifierAlternative SteinerDensifierInterface 
   SteinerTransversalCount SteinerAlignmentCount SteinerAlignmentRates SteinerRegularSupports \
   SteinerDensifierAlignment SteinerRichMatchingLayer SteinerMatchingLayerAlternatives \
-  SteinerDeletionRegularCells SteinerDensifierRegularCells; do
+  SteinerDeletionRegularCells SteinerDensifierRegularCells \
+  SteinerRegularTrimming SteinerCycleReserve SteinerCycleColors; do
   lake env lean --root="$NOTES_ROOT" -o "$NOTES_OUT/notes/Erdos559/$module.olean" \
     "$NOTES_ROOT/notes/Erdos559/$module.lean" || exit 1
 done

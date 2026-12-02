@@ -1,3 +1,5 @@
+import notes.Erdos559.SteinerCycleReserve
+import notes.Erdos559.SteinerCycleColors
 import notes.Erdos559.SteinerDensifierRegularCells
 import notes.Erdos559.SteinerDeletionRegularCells
 import notes.Erdos559.SteinerMatchingLayerAlternatives
@@ -109,3 +111,14 @@ import notes.Erdos559.SteinerConditionalLaw
 #print axioms SteinerDensifierRegularCells.lambda_le
 #print axioms SteinerDensifierRegularCells.regular_cells
 #print axioms SteinerDensifierRegularCells.from_matching
+#print axioms SteinerRegularTrimming.links_mono
+#print axioms SteinerRegularTrimming.sum_links
+#print axioms SteinerRegularTrimming.rare_low_degree
+#print axioms SteinerRegularTrimming.trim
+#print axioms SteinerRegularTrimming.trim_21
+#print axioms SteinerCycleReserve.primary_overload
+#print axioms SteinerCycleReserve.fallback_bound
+#print axioms SteinerCycleReserve.reserve_available
+#print axioms SteinerCycleColors.square_degree
+#print axioms SteinerCycleColors.greedy
+#print axioms SteinerCycleColors.ten
