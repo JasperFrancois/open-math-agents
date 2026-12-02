@@ -247,3 +247,22 @@ for module in SteinerSelectedLayerHostRates SteinerAmbientAccuracy SteinerDeleti
 done
 lake env lean -j 1 --root="$NOTES_ROOT" "$NOTES_ROOT/notes/Erdos559/audit/DeletionLayerScaleAudit.lean"
 ```
+
+## Regional assembly and the affine host bridge
+
+`SteinerJointRobustBase.exists_tolerances_then_eventually_choose_good` chooses both sparse tolerances before the block size and host cut width. `SteinerCanonicalDeletionSelection` connects the larger matching count to canonical host selection and the compatible draws.
+
+`SteinerActivatedRegionAlternative.of_activation` obtains the actual regional partition from the activated upper-cut bound and uses the adaptive densifier test at the resulting width. `SteinerRegionDeletionFromRobust.base_cells` supplies the opposite-colour deletion cells on the same robust base.
+
+`SteinerHostSizeThresholds` supplies the rounding margins for the region, matching-loss allowance and target order. `SteinerAffineCubicHosts.cubic_hosts` transfers a host family on large affine orders to the exact cubic-host conclusion. Its statement was checked against the saved R3.H1 declaration.
+
+The modules were checked individually with pinned Lean. Extend the preceding build with these modules. The audit source prints the dependencies of the selected declarations.
+
+```bash
+for module in SteinerRegionDeletionFromRobust SteinerCanonicalDeletionSelection SteinerAffineCubicHosts \
+  SteinerActivatedRegionAlternative SteinerHostSizeThresholds; do
+  lake env lean -j 1 --root="$NOTES_ROOT" -o "$NOTES_OUT/notes/Erdos559/$module.olean" \
+    "$NOTES_ROOT/notes/Erdos559/$module.lean" || exit 1
+done
+lake env lean -j 1 --root="$NOTES_ROOT" "$NOTES_ROOT/notes/Erdos559/audit/RegionalAssemblyAudit.lean"
+```

@@ -472,9 +472,60 @@ theorem eventually_choose (C : ℕ) (C2 : 2 ≤ C) {δ γ η θ β ρ : ℝ}
     robustTail (leftBad j) (rightBad j) (by simpa only [Fintype.card_fin] using room)
 
 set_option maxHeartbeats 850000 in
-/-- The two sparse ambient configurations may use separate inheritance
-tolerances, cell-size functions, and arm parameters. Both are imposed
-on the calibrated thinning of one robustly selected base. -/
+/-- Choose both inheritance tolerances before fixing the block size,
+host cut width, and matching parameters. The two ambient configurations
+are imposed on the calibrated thinning of one robustly selected base. -/
+theorem exists_tolerances_then_eventually_choose_good
+    {δlo δ δhi : ℝ} (δlo0 : 0 < δlo) (lowerMargin : δlo < δ)
+    (upperMargin : δ < δhi) (δhiHalf : δhi < 1/2)
+    {κl ξl ηl κr ξr ηr : ℝ} (κl0 : 0 < κl) (ξl0 : 0 < ξl)
+    (ηl0 : 0 < ηl) (ηl1 : ηl ≤ 1) (κr0 : 0 < κr) (ξr0 : 0 < ξr)
+    (ηr0 : 0 < ηr) (ηr1 : ηr ≤ 1) :
+    ∃ εl > 0, ∃ εr > 0,
+      ∀ (C : ℕ) (_C2 : 2 ≤ C) {γ η θ β ρ : ℝ},
+        0 < γ → γ ≤ 1 → 0 < η → 0 < θ → θ ≤ 1 →
+        β ∈ Set.Ioc (0:ℝ) 1 → 0 ≤ ρ → ρ ≤ β/16 →
+      ∀ {I : ℕ → Type*} (n z : ℕ → ℕ) (B : ∀ j, I j → Finset (Fin (n j)))
+        (blocks : ∀ j, Finset (I j)),
+        (∀ j, PairDesign (B j) (blocks j)) →
+        (∀ j i, i ∈ blocks j → ((B j) i).card = C) → Tendsto n atTop atTop →
+        (∀ᶠ j in atTop, ((z j):ℝ) ≤ (1-η)*expectedDegree C δ (n j)) →
+        (∀ᶠ j in atTop, ((z j):ℝ) ≤ 2*(n j:ℝ)*probability δ (n j)/C) →
+      ∀ {γl al Kl αl sl γr ar Kr αr sr : ℝ},
+        0 < γl → 0 < al → 0 ≤ αl → 6*(Real.log 4+1) ≤ Kl*αl → 0 < sl → sl ≤ 1 →
+        0 < γr → 0 < ar → 0 ≤ αr → 6*(Real.log 4+1) ≤ Kr*αr → 0 < sr → sr ≤ 1 →
+        ∀ᶠ j in atTop,
+          let p := probability δ (n j)
+          let q := tagRate (C.choose 2) p
+          let r := SteinerInheritanceIntegerParameters.trialSize (n j) q
+          Nonempty (RobustWitness (B j) (blocks j) C (z j) δ p q γ η θ β ρ
+            (fun D => ¬SteinerSparseAmbient.Good D r
+              (fun M => SteinerInheritanceCanonicalParameters.candidates κl M q)
+              (SteinerInheritanceCanonicalParameters.cellSize ξl) γl εl ηl q Kl αl sl al)
+            (fun D => ¬SteinerSparseAmbient.Good D r
+              (fun M => SteinerInheritanceCanonicalParameters.candidates κr M q)
+              (SteinerInheritanceCanonicalParameters.cellSize ξr) γr εr ηr q Kr αr sr ar)) := by
+  obtain ⟨εl,εl0,left⟩ := SteinerSparseAmbientRates.exists_tolerance_on_window
+    δlo0 δhiHalf κl0 ξl0 ηl0 ηl1
+  obtain ⟨εr,εr0,right⟩ := SteinerSparseAmbientRates.exists_tolerance_on_window
+    δlo0 δhiHalf κr0 ξr0 ηr0 ηr1
+  refine ⟨εl,εl0,εr,εr0,?_⟩
+  intro C C2 γ η θ β ρ γ0 γ1 η0 θ0 θ1 hβ ρ0 ρCap
+  intro I n z B blocks design uniform grow tagFits tagCap
+  intro γl al Kl αl sl γr ar Kr αr sr γl0 al0 αl0 reserveL sl0 sl1 γr0 ar0 αr0 reserveR sr0 sr1
+  have window := SteinerBaseRateWindow.eventually_rate_window (Nat.choose_pos C2)
+    lowerMargin upperMargin δhiHalf
+  have error := SteinerSparseAmbientRates.error_eventually_lt (div_pos θ0 (by norm_num : (0:ℝ) < 8))
+  apply eventually_choose C C2 (δlo0.trans lowerMargin) (upperMargin.trans δhiHalf)
+    γ0 γ1 η0 θ0 θ1 hβ ρ0 ρCap n z B blocks design uniform grow tagFits tagCap
+  · filter_upwards [grow.eventually (left γl0 al0 αl0 reserveL sl0 sl1),grow.eventually window,
+      grow.eventually error] with j tail range bound
+    exact (tail _ range.1 range.2).trans bound.le
+  · filter_upwards [grow.eventually (right γr0 ar0 αr0 reserveR sr0 sr1),grow.eventually window,
+      grow.eventually error] with j tail range bound
+    exact (tail _ range.1 range.2).trans bound.le
+
+/-- Specialize the two ambient tolerances to an already fixed host family. -/
 theorem exists_tolerances_eventually_choose_good (C : ℕ) (C2 : 2 ≤ C)
     {δlo δ δhi γ η θ β ρ : ℝ} (δlo0 : 0 < δlo) (lowerMargin : δlo < δ)
     (upperMargin : δ < δhi) (δhiHalf : δhi < 1/2)
@@ -503,22 +554,11 @@ theorem exists_tolerances_eventually_choose_good (C : ℕ) (C2 : 2 ≤ C)
             (fun D => ¬SteinerSparseAmbient.Good D r
               (fun M => SteinerInheritanceCanonicalParameters.candidates κr M q)
               (SteinerInheritanceCanonicalParameters.cellSize ξr) γr εr ηr q Kr αr sr ar)) := by
-  obtain ⟨εl,εl0,left⟩ := SteinerSparseAmbientRates.exists_tolerance_on_window
-    δlo0 δhiHalf κl0 ξl0 ηl0 ηl1
-  obtain ⟨εr,εr0,right⟩ := SteinerSparseAmbientRates.exists_tolerance_on_window
-    δlo0 δhiHalf κr0 ξr0 ηr0 ηr1
+  obtain ⟨εl,εl0,εr,εr0,ordered⟩ := exists_tolerances_then_eventually_choose_good
+    δlo0 lowerMargin upperMargin δhiHalf κl0 ξl0 ηl0 ηl1 κr0 ξr0 ηr0 ηr1
   refine ⟨εl,εl0,εr,εr0,?_⟩
   intro γl al Kl αl sl γr ar Kr αr sr γl0 al0 αl0 reserveL sl0 sl1 γr0 ar0 αr0 reserveR sr0 sr1
-  have window := SteinerBaseRateWindow.eventually_rate_window (Nat.choose_pos C2)
-    lowerMargin upperMargin δhiHalf
-  have error := SteinerSparseAmbientRates.error_eventually_lt (div_pos θ0 (by norm_num : (0:ℝ) < 8))
-  apply eventually_choose C C2 (δlo0.trans lowerMargin) (upperMargin.trans δhiHalf)
-    γ0 γ1 η0 θ0 θ1 hβ ρ0 ρCap n z B blocks design uniform grow tagFits tagCap
-  · filter_upwards [grow.eventually (left γl0 al0 αl0 reserveL sl0 sl1),grow.eventually window,
-      grow.eventually error] with j tail range bound
-    exact (tail _ range.1 range.2).trans bound.le
-  · filter_upwards [grow.eventually (right γr0 ar0 αr0 reserveR sr0 sr1),grow.eventually window,
-      grow.eventually error] with j tail range bound
-    exact (tail _ range.1 range.2).trans bound.le
+  exact ordered C C2 γ0 γ1 η0 θ0 θ1 hβ ρ0 ρCap n z B blocks design uniform grow tagFits tagCap
+    γl0 al0 αl0 reserveL sl0 sl1 γr0 ar0 αr0 reserveR sr0 sr1
 
 end SteinerJointRobustBase

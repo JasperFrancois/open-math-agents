@@ -1,0 +1,22 @@
+import notes.Erdos559.SteinerJointRobustBase
+import notes.Erdos559.SteinerRegionDeletionFromRobust
+import notes.Erdos559.SteinerCanonicalDeletionSelection
+import notes.Erdos559.SteinerAffineCubicHosts
+import notes.Erdos559.SteinerActivatedRegionAlternative
+import notes.Erdos559.SteinerHostSizeThresholds
+
+/-! Axiom checks for the regional assembly and the affine host bridge. -/
+
+#print axioms SteinerJointRobustBase.exists_tolerances_then_eventually_choose_good
+#print axioms SteinerJointRobustBase.exists_tolerances_eventually_choose_good
+#print axioms SteinerRegionDeletionFromRobust.base_cells
+#print axioms SteinerCanonicalDeletionSelection.eventually_pack
+#print axioms SteinerCanonicalDeletionSelection.eventually_choose
+#print axioms SteinerCanonicalDeletionSelection.exists_local_tolerance
+#print axioms SteinerCanonicalDeletionSelection.eventually_choose_local
+#print axioms SteinerAffineCubicHosts.of_affine_orders
+#print axioms SteinerAffineCubicHosts.cubic_hosts
+#print axioms SteinerActivatedRegionAlternative.of_activation
+#print axioms SteinerHostSizeThresholds.eventually_ceil_bounds
+#print axioms SteinerHostSizeThresholds.eventually_loss_room
+#print axioms SteinerHostSizeThresholds.eventually_target_floor
