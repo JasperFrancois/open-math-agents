@@ -1,0 +1,36 @@
+import notes.Erdos559.SteinerEarlySparseParameters
+import notes.Erdos559.SteinerDeficientCallback
+import notes.Erdos559.SteinerCanonicalDeletionSelection
+import notes.Erdos559.SteinerHostCutMargins
+import notes.Erdos559.SteinerRobustWitnessSequence
+import notes.Erdos559.SteinerBaseGeometry
+import notes.Erdos559.SteinerRegionGeometry
+import notes.Erdos559.SteinerDeletionGeometry
+import notes.Erdos559.SteinerHostBlockChoices
+import notes.Erdos559.SteinerFixedHostCallbacks
+import notes.Erdos559.SteinerAffineBaseInputs
+import notes.Erdos559.SteinerSharedWidthBudget
+import notes.Erdos559.SteinerAffineExponentOrder
+
+/-! Axiom checks for the fixed callbacks and concrete host geometry. -/
+
+#print axioms SteinerEarlySparseParameters.exists_on_window
+#print axioms SteinerDeficientCallback.extract_one
+#print axioms SteinerCanonicalDeletionSelection.exists_local_tolerance_before_geometry
+#print axioms SteinerCanonicalDeletionSelection.eventually_choose
+#print axioms SteinerHostCutMargins.eventually_two_rates
+#print axioms SteinerHostCutMargins.eventually_base_thinning_threshold
+#print axioms SteinerHostCutMargins.eventually_medium_width
+#print axioms SteinerRobustWitnessSequence.choose
+#print axioms SteinerBaseGeometry.choose
+#print axioms SteinerRegionGeometry.choose
+#print axioms SteinerDeletionGeometry.choose_robust_constants
+#print axioms SteinerDeletionGeometry.choose_density
+#print axioms SteinerDeletionGeometry.choose_tolerance
+#print axioms SteinerHostBlockChoices.choose_block_size
+#print axioms SteinerHostBlockChoices.choose_matching_loss
+#print axioms SteinerFixedHostCallbacks.of_activation
+#print axioms SteinerAffineBaseInputs.eventually_inputs
+#print axioms SteinerSharedWidthBudget.exists_common_target
+#print axioms SteinerAffineCubicHosts.affine_growth
+#print axioms SteinerAffineCubicHosts.onAffineOrders_of_exponents

@@ -208,6 +208,44 @@ theorem exists_local_tolerance {C : ℕ} (C2 : 2 ≤ C)
   try rw [decEq] at narrow
   exact narrow.trans wide
 
+set_option maxHeartbeats 4500000 in
+/-- Choose the sparse ambient tolerance before fixing the block size,
+sampling exponent and minimum regional fraction. -/
+theorem exists_local_tolerance_before_geometry
+    {δlo δhi κ ξ η cap : ℝ} (δlo0 : 0 < δlo) (δhiHalf : δhi < 1 / 2)
+    (κ0 : 0 < κ) (ξ0 : 0 < ξ) (η0 : 0 < η) (η1 : η ≤ 1) (cap0 : 0 < cap) :
+    ∃ ε : ℝ, 0 < ε ∧ ε ≤ cap ∧ ∀ {C : ℕ}, 2 ≤ C → ∀ {δ γ K α slack a : ℝ},
+      δlo < δ → δ < δhi → 0 < γ → 0 < a → 0 ≤ α → 6 * (Real.log 4 + 1) ≤ K * α →
+      0 < slack → slack ≤ 1 → Tendsto (fun N : ℕ =>
+        eventMass (⊤ : SimpleGraph (Fin N)).edgeFinset
+          (unionRate (layerCount C δ N) (tagRate (C^2) (rate N)))
+          (fun E => ¬LocalAmbient C δ κ ξ γ ε η K α slack a N E)) atTop (𝓝 0) := by
+  obtain ⟨ε', ε'0, sparse⟩ := SteinerSparseAmbientRates.exists_tolerance_on_window
+    δlo0 δhiHalf κ0 ξ0 η0 η1
+  let ε := min ε' cap
+  refine ⟨ε, lt_min ε'0 cap0, min_le_right _ _, ?_⟩
+  intro C C2 δ γ K α slack a δloδ δδhi γ0 a0 α0 reserve slack0 slack1
+  let p (N : ℕ) := unionRate (layerCount C δ N) (tagRate (C^2) (rate N))
+  have pMem (N : ℕ) : p N ∈ Set.Icc (0 : ℝ) 1 := by
+    have qMem := SteinerTaggedCountBounds.tag_rate_mem (C^2) N
+    unfold p unionRate
+    exact ⟨sub_nonneg.mpr (pow_le_one₀ (sub_nonneg.mpr qMem.2) (by linarith only [qMem.1])),
+      sub_le_self _ (pow_nonneg (sub_nonneg.mpr qMem.2) _)⟩
+  apply squeeze_zero' (Eventually.of_forall fun N => event_nonneg _ (pMem N).1 (pMem N).2 _) ?_
+    SteinerSparseAmbientRates.error_tendsto_zero
+  have window := eventually_sparse_rate_window C2 δlo0 δloδ δδhi δhiHalf
+  have tail := sparse γ0 a0 α0 reserve slack0 slack1
+  filter_upwards [window, tail] with N hRate tailN
+  have wide := tailN (p N) hRate.1 hRate.2
+  have narrow := SteinerAmbientAccuracy.failure_le
+    (⊤ : SimpleGraph (Fin N)).edgeFinset (pMem N).1 (pMem N).2
+    (min_le_left ε' cap) (r := trialSize N (p N)) (want := fun M => candidates κ M (p N))
+    (covers := cellSize ξ) (γ := γ) (η := η) (K := K) (α := α) (slack := slack) (a := a)
+  have decEq : (fun x y : Fin N => Classical.propDecidable (x = y)) =
+      instDecidableEqFin N := Subsingleton.elim _ _
+  try rw [decEq] at narrow
+  exact narrow.trans wide
+
 /-- The exact deletion activation has the dense, edge and ambient
 guarantees simultaneously on a single canonical host. -/
 theorem eventually_choose_local {S : Type*} {l : Filter S} (n : S → ℕ)

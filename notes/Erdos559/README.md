@@ -266,3 +266,24 @@ for module in SteinerRegionDeletionFromRobust SteinerCanonicalDeletionSelection 
 done
 lake env lean -j 1 --root="$NOTES_ROOT" "$NOTES_ROOT/notes/Erdos559/audit/RegionalAssemblyAudit.lean"
 ```
+
+## Fixed callbacks and concrete geometry
+
+`SteinerFixedHostCallbacks.of_activation` supplies all three callback fields on one canonical host and one selected activation. `SteinerAffineBaseInputs.eventually_inputs` and `SteinerRobustWitnessSequence.choose` preserve the very same robust base witness when passing to its selected and reindexed sequences.
+
+The geometry modules select the whole-host and regional partition bounds in order, then choose a prime block size large enough for the deletion and local-core requirements. `SteinerHostCutMargins` provides the eventual thinning and medium-cut bounds. `SteinerSharedWidthBudget` fits one positive target fraction and reserve constant to all branch-dependent banks.
+
+`SteinerCanonicalDeletionSelection.exists_local_tolerance_before_geometry` exposes the ambient tolerance before block geometry. The exact affine-order bridge now also accepts an exponent-indexed host family. The final parameter instantiation will use these verified pieces.
+
+The 13 modules were checked individually with pinned Lean. Extend the preceding build as follows. The audit source prints the dependencies of the selected declarations.
+
+```bash
+for module in SteinerEarlySparseParameters SteinerDeficientCallback SteinerHostCutMargins \
+  SteinerRobustWitnessSequence SteinerBaseGeometry SteinerRegionGeometry \
+  SteinerDeletionGeometry SteinerHostBlockChoices SteinerFixedHostCallbacks \
+  SteinerAffineBaseInputs SteinerSharedWidthBudget SteinerAffineExponentOrder; do
+  lake env lean -j 1 --root="$NOTES_ROOT" -o "$NOTES_OUT/notes/Erdos559/$module.olean" \
+    "$NOTES_ROOT/notes/Erdos559/$module.lean" || exit 1
+done
+lake env lean -j 1 --root="$NOTES_ROOT" "$NOTES_ROOT/notes/Erdos559/audit/FixedCallbacksGeometryAudit.lean"
+```
