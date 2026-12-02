@@ -72,3 +72,4 @@ import notes.Erdos559.SteinerConditionalLaw
 #print axioms SteinerTruncationTree.degree_le
 #print axioms SteinerBlueOrMultipartite.dichotomy
 #print axioms SteinerMonochromaticTree.contains
+#print axioms SteinerMonochromaticTree.uniform
