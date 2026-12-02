@@ -155,3 +155,26 @@ for module in SteinerUnsplitPath SteinerCycleArms SteinerLongCycleEmbedding \
 done
 lake env lean --root="$NOTES_ROOT" "$NOTES_ROOT/notes/Erdos559/audit/InheritanceAndCycleAudit.lean"
 ```
+
+## Equal-size inheritance and host assembly
+
+`SteinerInheritanceLocalAtScale.exists_tolerance` chooses the regularity tolerance before the minimum cell fraction. For the sparse Bernoulli host at the power-law rate, all equal-size regular cuts satisfy the inherited-neighbourhood cover guarantee with failure probability at most `1/N³ + 2 exp(−N)`. The proof uses each cut’s own size in the edge and cover budgets.
+
+`SteinerEqualCellRedCuts.prepare` transfers that event to the prepared cells in a monochromatic subgraph. `SteinerPreparedCellEmbedding.embed` embeds a subcubic target from these cells, a universal core host, and checked finite expansion and candidate-bank conditions.
+
+`SteinerColourDependentSelection.select_layers` chooses one dense activation and permits a separate compatible sparse exposure for each fixed colouring. `SteinerUniversalColourCases.dispatch` implements the two core-universality cases. `SteinerAffineOrderScaling.affine_host_between` supplies affine host orders with a bounded ratio between adjacent choices. The remaining assembly needs a single selection of the host and dimensions that satisfies the regularity, alignment, expansion and bank hypotheses.
+
+The supplementary audit verifies 46 declarations in 16 new modules. After the preceding build, extend it in the following order.
+
+```bash
+for module in SteinerInheritanceTestParameters SteinerInheritanceIntegerParameters SteinerInheritanceCanonicalParameters \
+  SteinerInheritanceWeightedCut SteinerRandomInheritance SteinerInheritanceAtScale \
+  SteinerEqualCutInheritance SteinerInheritanceLocalTail SteinerInheritanceLocalParameters \
+  SteinerInheritanceLocalAtScale SteinerInheritedRedCuts SteinerPreparedCellEmbedding \
+  SteinerColourDependentSelection SteinerEqualCellRedCuts SteinerUniversalColourCases \
+  SteinerAffineOrderScaling; do
+  lake env lean --root="$NOTES_ROOT" -o "$NOTES_OUT/notes/Erdos559/$module.olean" \
+    "$NOTES_ROOT/notes/Erdos559/$module.lean" || exit 1
+done
+lake env lean --root="$NOTES_ROOT" "$NOTES_ROOT/notes/Erdos559/audit/LocalizedInheritanceAndHostAudit.lean"
+```
