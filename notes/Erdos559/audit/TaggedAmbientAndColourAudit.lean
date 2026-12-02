@@ -1,0 +1,80 @@
+import notes.Erdos559.SteinerInheritanceWindowParameters
+import notes.Erdos559.SteinerInheritanceLocalAtScale
+import notes.Erdos559.SteinerSparseAmbient
+import notes.Erdos559.SteinerSparseAmbientRates
+import notes.Erdos559.SteinerAmbientMonotonicity
+import notes.Erdos559.SteinerTaggedRateCalibration
+import notes.Erdos559.SteinerTaggedRateWindow
+import notes.Erdos559.SteinerTaggedLayerSelection
+import notes.Erdos559.SteinerPreparedCellNumeric
+import notes.Erdos559.SteinerHostColourAssembly
+import notes.Erdos559.SteinerRegularityAdapter
+import notes.Erdos559.SteinerBaseRegularCells
+import notes.Erdos559.SteinerBaseCellThinning
+import notes.Erdos559.SteinerDeficientColourRegion
+import notes.Erdos559.SteinerEqualCellExtension
+import notes.Erdos559.SteinerTaggedAmbient
+
+/-! Kernel axiom audit for the tagged ambient and two-colour assembly results. -/
+
+#print axioms SteinerInheritanceWindowParameters.eventually_parameters
+#print axioms SteinerInheritanceLocalAtScale.eventually_failure_on_window
+#print axioms SteinerInheritanceLocalAtScale.exists_tolerance_on_window
+#print axioms SteinerInheritanceLocalAtScale.eventually_failure
+#print axioms SteinerInheritanceLocalAtScale.exists_tolerance
+#print axioms SteinerSparseAmbient.arm_failure
+#print axioms SteinerSparseAmbient.failure_mass
+#print axioms SteinerSparseAmbientRates.degree_square
+#print axioms SteinerSparseAmbientRates.eventually_degrees
+#print axioms SteinerSparseAmbientRates.error_tendsto_zero
+#print axioms SteinerSparseAmbientRates.exists_tolerance_on_window
+#print axioms SteinerSparseAmbientRates.exists_tolerance
+#print axioms SteinerSparseAmbientRates.error_eventually_lt
+#print axioms SteinerEqualCutInheritance.good_subset
+#print axioms SteinerAmbientMonotonicity.CanExtend.of_good
+#print axioms SteinerAmbientMonotonicity.CanExtend.subset
+#print axioms SteinerAmbientMonotonicity.extension_failure_mass_le
+#print axioms SteinerTaggedRateCalibration.tagRate_mem
+#print axioms SteinerTaggedRateCalibration.ambient_eq
+#print axioms SteinerTaggedRateCalibration.activation_eq
+#print axioms SteinerTaggedRateCalibration.activation_bounds
+#print axioms SteinerTaggedRateWindow.exact_activation
+#print axioms SteinerTaggedRateWindow.finite_rate_window
+#print axioms SteinerTaggedRateWindow.eventually_rate_window
+#print axioms SteinerTaggedRateWindow.tagCount_littleO
+#print axioms SteinerTaggedLayerSelection.eventually_count_fits
+#print axioms SteinerTaggedLayerSelection.eventually_le_of_linear_supply
+#print axioms SteinerTaggedLayerSelection.eventually_exists_layers
+#print axioms SteinerPreparedCellNumeric.square_probability
+#print axioms SteinerPreparedCellNumeric.square_probability_le
+#print axioms SteinerPreparedCellNumeric.finite_shell
+#print axioms SteinerPreparedCellNumeric.finite_slices
+#print axioms SteinerPreparedCellNumeric.eventually_arm
+#print axioms SteinerPreparedCellNumeric.eventually_shell
+#print axioms SteinerPreparedCellNumeric.finite_regular_parameters
+#print axioms SteinerPreparedCellNumeric.finite_bank_margin
+#print axioms SteinerPreparedCellNumeric.eventually_banks
+#print axioms SteinerPreparedCellNumeric.eventually_arms_on_cells
+#print axioms SteinerPreparedCellNumeric.arm_failure_mass
+#print axioms SteinerPreparedCellNumeric.finite_cover_budget
+#print axioms SteinerPreparedCellNumeric.exists_arm_and_bank_lengths
+#print axioms SteinerPreparedCellNumeric.eventually_common
+#print axioms SteinerHostColourAssembly.regular_of_edgeDensity
+#print axioms SteinerHostColourAssembly.embed_from_cells
+#print axioms SteinerHostColourAssembly.ramsey_of_extractors
+#print axioms SteinerHostColourAssembly.ramsey_of_activation
+#print axioms SteinerRegularityAdapter.ordered_to_index
+#print axioms SteinerRegularityAdapter.ordered_to_cells
+#print axioms SteinerRegularityAdapter.admissible
+#print axioms SteinerRegularityAdapter.index_twenty_one
+#print axioms SteinerBaseRegularCells.dense_cells
+#print axioms SteinerBaseRegularCells.block_window
+#print axioms SteinerBaseRegularCells.choose_room_of_team
+#print axioms SteinerBaseCellThinning.thin_selected_cells
+#print axioms SteinerDeficientColourRegion.witness_tree
+#print axioms SteinerDeficientColourRegion.covered
+#print axioms SteinerDeficientColourRegion.complement_adj
+#print axioms SteinerDeficientColourRegion.cut_quality
+#print axioms SteinerEqualCellExtension.extend
+#print axioms SteinerEqualCellExtension.admissible_extension
+#print axioms SteinerTaggedAmbient.exists_tolerance

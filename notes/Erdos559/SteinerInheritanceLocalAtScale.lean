@@ -1,5 +1,5 @@
 import notes.Erdos559.SteinerEqualCutInheritance
-import notes.Erdos559.SteinerInheritanceLocalParameters
+import notes.Erdos559.SteinerInheritanceWindowParameters
 
 /-!
 Inheritance at the sparse host rate for all equal-sized cuts. The
@@ -14,16 +14,15 @@ open SteinerMatchingRates SteinerInheritanceLocalTail
 namespace SteinerInheritanceLocalAtScale
 
 set_option maxHeartbeats 3000000 in
-theorem eventually_failure {δ γ κ ξ η ε α K L : ℝ} {D : ℕ}
-    (δ0 : 0 < δ) (δ1 : δ < 1/2) (γ0 : 0 < γ) (κ0 : 0 < κ)
+theorem eventually_failure_on_window {δlo δhi γ κ ξ η ε α K L : ℝ} {D : ℕ}
+    (δ0 : 0 < δlo) (δ1 : δhi < 1/2) (γ0 : 0 < γ) (κ0 : 0 < κ)
     (ξ0 : 0 < ξ) (η0 : 0 < η) (η1 : η ≤ 1) (ε0 : 0 < ε) (α0 : 0 < α)
     (εα : ε ≤ α) (εaccurate : ε ≤ (η/32)/4)
     (Klarge : 24/(η/1024)^2 ≤ K) (Dlarge : 16/η^2 ≤ (D:ℝ))
     (Llarge : 1+(3*Real.log 2+1)/(ξ*κ) ≤ L) (L0 : 0 ≤ L)
     (εsmall : 2*ε ≤ (Real.exp (-L-2*(1/κ))/16)^D)
     (αsmall : 2*α ≤ (Real.exp (-L-2*(1/κ))/16)^D) :
-    ∀ᶠ N : ℕ in atTop,
-      let p := probability δ N
+    ∀ᶠ N : ℕ in atTop, ∀ p : ℝ, probability δlo N ≤ p → p ≤ probability δhi N →
       eventMass (⊤ : SimpleGraph (Fin N)).edgeFinset p
         (fun A => ¬SteinerEqualCutInheritance.Good A (trialSize N p)
           (fun M => candidates κ M p) (cellSize ξ) γ ε η p) ≤
@@ -31,11 +30,10 @@ theorem eventually_failure {δ γ κ ξ η ε α K L : ℝ} {D : ℕ}
   have intEst := SteinerInheritanceIntegerParameters.eventually_parameters
     (kappa := κ*γ) (K := K) (eta := η) (alpha := α) (beta := γ) (D := (D:ℝ))
     δ0 (mul_pos κ0 γ0) (K_large η0 η1 Klarge) η0 η1 α0 γ0 Dlarge
-  have canon := eventually_canonical (gamma := γ) (xi := ξ) δ0 δ1 κ0 γ0 ξ0 η0 Klarge
-  have locals := SteinerInheritanceLocalParameters.eventually_parameters δ0 δ1 γ0 κ0 ξ0
-  have tails := eventually_local_tail δ0 γ0 κ0 ξ0 Llarge
-  filter_upwards [canon, intEst, locals, tails] with N can ints sizes tail
-  let p := probability δ N
+  have window := SteinerInheritanceWindowParameters.eventually_parameters δ0 δ1 γ0 κ0 ξ0 Llarge
+  filter_upwards [intEst,window] with N ints window
+  intro p lo hi
+  obtain ⟨p0,p1,sizes⟩ := window.2 p lo hi
   let r := trialSize N p
   let s := witnessSize K N p
   let q (M : ℕ) := candidates κ M p
@@ -43,7 +41,12 @@ theorem eventually_failure {δ γ κ ξ η ε α K L : ℝ} {D : ℕ}
   let B (M : ℕ) := edgeBudget M p
   let ρ (M : ℕ) := Real.exp (-L*(q M:ℝ))
   let b := 2*Real.exp (-((Real.log 4+1)*(N:ℝ)))
-  obtain ⟨N2,pLower,p0,p1,_,_,_,_,_,_,_,trial,testSize,testDegree⟩ := can
+  have N2 : 2 ≤ N := window.1
+  have pLower : (N:ℝ)^(-(1/2)+δlo) ≤ p := by
+    simpa [probability,sub_eq_add_neg,add_comm] using lo
+  have trial := trial_log N p0
+  have log0 := Real.log_nonneg (show (1:ℝ) ≤ N by exact_mod_cast (show 1 ≤ N by omega))
+  obtain ⟨testSize,testDegree⟩ := sampling_logs N p0 p1 log0 η0 Klarge
   have r1 : 1 ≤ r := by
     by_contra! h
     have zero : r = 0 := by omega
@@ -61,18 +64,17 @@ theorem eventually_failure {δ γ κ ξ η ε α K L : ℝ} {D : ℕ}
     (num := by
       intro M mLarge
       have mLarge' : γ*(N:ℝ) ≤ M := by simpa using mLarge
-      obtain ⟨_,qlo,_,blo,bhi,mlo⟩ := sizes M mLarge'
+      obtain ⟨_,_,_,blo,tail⟩ := sizes M mLarge'
       refine ⟨(Real.exp_pos _).le,?_,?_⟩
       · simpa [mul_assoc,mul_left_comm,mul_comm] using blo
-      · simpa using tail (M := M) (q := q M) (m := m M) (B := B M) (rho := ρ M)
-          mLarge' qlo mlo bhi (Real.exp_pos _).le le_rfl)
+      · simpa [B,ρ,m,b,q] using tail)
     (small := by
       intro X Y chosen F reg upper
       obtain ⟨apart,same,large⟩ := chosen
       let M := X.card
       let h := threshold η (q M)
       have mLarge : γ*(N:ℝ) ≤ M := by simpa using large
-      obtain ⟨M2,qlo,qcap,_,_,_⟩ := sizes M mLarge
+      obtain ⟨M2,qlo,qcap,_,_⟩ := sizes M mLarge
       have mN : M ≤ N := by simpa [M] using card_le_univ X
       have yN : γ*(N:ℝ) ≤ Y.card := by simpa [M,same] using mLarge
       have qy : q M ≤ Y.card := by simpa [M,same] using qcap
@@ -118,13 +120,12 @@ theorem eventually_failure {δ γ κ ξ η ε α K L : ℝ} {D : ℕ}
       _ = 2*(Real.exp ((N:ℝ)*Real.log 4)*Real.exp (-((Real.log 4+1)*(N:ℝ)))) := by ring
       _ = _ := by
         rw [← Real.exp_add, show (N:ℝ)*Real.log 4 + -((Real.log 4+1)*(N:ℝ)) = -(N:ℝ) by ring]
-  exact (by simpa [p,r,q,m] using estimate : _ ≤ 1/(N:ℝ)^3+(4:ℝ)^N*b).trans
+  exact (by simpa [r,q,m] using estimate : _ ≤ 1/(N:ℝ)^3+(4:ℝ)^N*b).trans
     (by rw [factor])
 
-theorem exists_tolerance {δ κ ξ η : ℝ}
-    (δ0 : 0 < δ) (δ1 : δ < 1/2) (κ0 : 0 < κ) (ξ0 : 0 < ξ) (η0 : 0 < η) (η1 : η ≤ 1) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ {γ : ℝ}, 0 < γ → ∀ᶠ N : ℕ in atTop,
-      let p := probability δ N
+theorem exists_tolerance_on_window {δlo δhi κ ξ η : ℝ}
+    (δ0 : 0 < δlo) (δ1 : δhi < 1/2) (κ0 : 0 < κ) (ξ0 : 0 < ξ) (η0 : 0 < η) (η1 : η ≤ 1) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ {γ : ℝ}, 0 < γ → ∀ᶠ N : ℕ in atTop, ∀ p : ℝ, probability δlo N ≤ p → p ≤ probability δhi N →
       eventMass (⊤ : SimpleGraph (Fin N)).edgeFinset p
         (fun A => ¬SteinerEqualCutInheritance.Good A (trialSize N p)
           (fun M => candidates κ M p) (cellSize ξ) γ ε η p) ≤
@@ -148,9 +149,43 @@ theorem exists_tolerance {δ κ ξ η : ℝ}
     positivity
   refine ⟨ε,ε0,?_⟩
   intro γ γ0
-  exact eventually_failure δ0 δ1 γ0 κ0 ξ0 η0 η1 ε0 α0 εα εaccurate
+  exact eventually_failure_on_window δ0 δ1 γ0 κ0 ξ0 η0 η1 ε0 α0 εα εaccurate
     (show 24/(η/1024)^2 ≤ K by rfl)
     (show 16/η^2 ≤ (D:ℝ) from Nat.le_ceil _)
     (show 1+(3*Real.log 2+1)/(ξ*κ) ≤ L by rfl) L0 smallε smallα
+
+theorem eventually_failure {δ γ κ ξ η ε α K L : ℝ} {D : ℕ}
+    (δ0 : 0 < δ) (δ1 : δ < 1/2) (γ0 : 0 < γ) (κ0 : 0 < κ)
+    (ξ0 : 0 < ξ) (η0 : 0 < η) (η1 : η ≤ 1) (ε0 : 0 < ε) (α0 : 0 < α)
+    (εα : ε ≤ α) (εaccurate : ε ≤ (η/32)/4)
+    (Klarge : 24/(η/1024)^2 ≤ K) (Dlarge : 16/η^2 ≤ (D:ℝ))
+    (Llarge : 1+(3*Real.log 2+1)/(ξ*κ) ≤ L) (L0 : 0 ≤ L)
+    (εsmall : 2*ε ≤ (Real.exp (-L-2*(1/κ))/16)^D)
+    (αsmall : 2*α ≤ (Real.exp (-L-2*(1/κ))/16)^D) :
+    ∀ᶠ N : ℕ in atTop,
+      let p := probability δ N
+      eventMass (⊤ : SimpleGraph (Fin N)).edgeFinset p
+        (fun A => ¬SteinerEqualCutInheritance.Good A (trialSize N p)
+          (fun M => candidates κ M p) (cellSize ξ) γ ε η p) ≤
+          1/(N:ℝ)^3 + 2*Real.exp (-(N:ℝ)) := by
+  have bound := eventually_failure_on_window (δlo := δ) (δhi := δ)
+    δ0 δ1 γ0 κ0 ξ0 η0 η1 ε0 α0 εα εaccurate Klarge Dlarge Llarge L0 εsmall αsmall
+  filter_upwards [bound] with N h
+  exact h (probability δ N) le_rfl le_rfl
+
+theorem exists_tolerance {δ κ ξ η : ℝ}
+    (δ0 : 0 < δ) (δ1 : δ < 1/2) (κ0 : 0 < κ) (ξ0 : 0 < ξ) (η0 : 0 < η) (η1 : η ≤ 1) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ {γ : ℝ}, 0 < γ → ∀ᶠ N : ℕ in atTop,
+      let p := probability δ N
+      eventMass (⊤ : SimpleGraph (Fin N)).edgeFinset p
+        (fun A => ¬SteinerEqualCutInheritance.Good A (trialSize N p)
+          (fun M => candidates κ M p) (cellSize ξ) γ ε η p) ≤
+          1/(N:ℝ)^3 + 2*Real.exp (-(N:ℝ)) := by
+  obtain ⟨ε,ε0,h⟩ := exists_tolerance_on_window (δlo := δ) (δhi := δ)
+    δ0 δ1 κ0 ξ0 η0 η1
+  refine ⟨ε,ε0,?_⟩
+  intro γ γ0
+  filter_upwards [h γ0] with N good
+  exact good (probability δ N) le_rfl le_rfl
 
 end SteinerInheritanceLocalAtScale

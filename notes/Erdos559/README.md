@@ -170,11 +170,33 @@ The supplementary audit verifies 46 declarations in 16 new modules. After the pr
 for module in SteinerInheritanceTestParameters SteinerInheritanceIntegerParameters SteinerInheritanceCanonicalParameters \
   SteinerInheritanceWeightedCut SteinerRandomInheritance SteinerInheritanceAtScale \
   SteinerEqualCutInheritance SteinerInheritanceLocalTail SteinerInheritanceLocalParameters \
-  SteinerInheritanceLocalAtScale SteinerInheritedRedCuts SteinerPreparedCellEmbedding \
+  SteinerInheritanceWindowParameters SteinerInheritanceLocalAtScale SteinerInheritedRedCuts SteinerPreparedCellEmbedding \
   SteinerColourDependentSelection SteinerEqualCellRedCuts SteinerUniversalColourCases \
   SteinerAffineOrderScaling; do
   lake env lean --root="$NOTES_ROOT" -o "$NOTES_OUT/notes/Erdos559/$module.olean" \
     "$NOTES_ROOT/notes/Erdos559/$module.lean" || exit 1
 done
 lake env lean --root="$NOTES_ROOT" "$NOTES_ROOT/notes/Erdos559/audit/LocalizedInheritanceAndHostAudit.lean"
+```
+
+## Tagged ambient graph and the two colour cases
+
+`SteinerTaggedRateWindow` fixes the activation rate at `log N / N` and proves that the resulting ambient edge probability lies in the required power window. `SteinerTaggedLayerSelection.eventually_exists_layers` applies the matching theorem and selects the exact number of suitable layers.
+
+`SteinerTaggedAmbient.exists_tolerance` gives one sparse ambient graph on which inheritance, reserve cuts, common-neighbour control, and arm expansion all hold with probability tending to one. The arm rate is scaled with cell size. `SteinerPreparedCellNumeric` checks the finite and eventual embedding inequalities across the ambient probability window.
+
+`SteinerHostColourAssembly.ramsey_of_activation` proves the monochromatic embedding from the compatible draws and the two cell extractors for a fixed host. The subsequent modules verify the regularity interface, extract and thin the base cells, handle a deficient colour inside a large region, and extend its cells to a whole-host partition. The remaining proof must supply the dense host selection and both complete extraction callbacks for one choice of parameters.
+
+The supplementary audit checks 61 declarations in 16 modules, including the generalized equal-cut inheritance result. Extend the preceding build as follows.
+
+```bash
+for module in SteinerSparseAmbient SteinerSparseAmbientRates SteinerAmbientMonotonicity \
+  SteinerTaggedRateCalibration SteinerTaggedRateWindow SteinerTaggedLayerSelection \
+  SteinerPreparedCellNumeric SteinerHostColourAssembly SteinerRegularityAdapter \
+  SteinerBaseRegularCells SteinerBaseCellThinning SteinerDeficientColourRegion \
+  SteinerEqualCellExtension SteinerTaggedAmbient; do
+  lake env lean --root="$NOTES_ROOT" -o "$NOTES_OUT/notes/Erdos559/$module.olean" \
+    "$NOTES_ROOT/notes/Erdos559/$module.lean" || exit 1
+done
+lake env lean --root="$NOTES_ROOT" "$NOTES_ROOT/notes/Erdos559/audit/TaggedAmbientAndColourAudit.lean"
 ```
