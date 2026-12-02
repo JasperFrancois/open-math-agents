@@ -287,3 +287,9 @@ for module in SteinerEarlySparseParameters SteinerDeficientCallback SteinerHostC
 done
 lake env lean -j 1 --root="$NOTES_ROOT" "$NOTES_ROOT/notes/Erdos559/audit/FixedCallbacksGeometryAudit.lean"
 ```
+ 
+## Early monochromatic parameter and real-width thinning
+
+Lean 4.33.1 verified the early choice of the monochromatic target fraction and its use by the canonical selector. The monochromatic threshold, compatible-draw threshold, layer upper-cut threshold and matching loss are chosen independently. The selector preserves the same preselected base and adapts to its realised region width.
+
+The base thinning estimate also holds at the exact real width used by both extraction branches. These are individually checked modules. The aggregate audit has yet to run.

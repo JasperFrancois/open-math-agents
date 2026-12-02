@@ -58,29 +58,43 @@ theorem failure_le {N C z : ℕ} {selected : Finset (Finset (Fin N))} {δ η : �
     exact noCut ⟨m, low, high, bad⟩
   · exact Or.inl mono
 
-/-- This joint event can be passed as the `mono` predicate of the host selector. -/
-theorem whp {S : Type*} {l : Filter S} (n z : S → ℕ)
-    (selected : ∀ a, Finset (Finset (Fin (n a)))) {C D k t : ℕ}
-    (C2 : 2 ≤ C) (hD : 0 < D) (hk : 0 < k) (ht : 0 < t)
-    {K δ δbudget η γ βCut μCut : ℝ} (K0 : 0 ≤ K) (δ1 : δ < 1 / 10) (δbudgetHalf : δbudget < 1 / 2)
-    (R : ∀ a, Reindexed (selected a) C (z a) δbudget η)
-    (grow : Tendsto n l atTop)
-    (upper : ∀ᶠ a in l, (z a : ℝ) ≤ K * (n a : ℝ)^(1/2+δ : ℝ))
-    (hγ : 0 < γ) (hβCut : 0 < βCut) (hμCut : 0 < μCut)
-    (ramseyRoom : 4 * ((t + t).choose t : ℝ) ≤ γ * C)
+/-- A monochromatic order fraction that works for every sufficiently large
+admissible family of matching layers. -/
+def MonoCertificate (C D k : ℕ) (γ β : ℝ) : Prop :=
+  ∀ᶠ N : ℕ in atTop, ∀ z loss : ℕ, 4 * (loss : ℝ) ≤ γ * N →
+    ∀ M : Fin z → Finset (Finset (Fin N)),
+      (∀ i, (M i : Set (Finset (Fin N))).PairwiseDisjoint id ∧
+        (∀ a ∈ M i, a.card = C) ∧ N ≤ ((M i).biUnion id).card + loss) →
+      eventMass (SteinerLayerCoupling.cells Finset.univ M) (rate N)
+        (fun A => ¬SteinerCanonicalLayerMonoEvent.Good M γ β D k A) ≤
+        (z : ℝ) * Real.exp (-(N : ℝ))
+
+/-- Choose the monochromatic order fraction before selecting a base or layers. -/
+theorem exists_mono_certificate (C D k t : ℕ) (C0 : 0 < C) (hD : 0 < D) (hk : 0 < k) (ht : 0 < t)
+    {γ : ℝ} (hγ : 0 < γ) (ramseyRoom : 4 * ((t + t).choose t : ℝ) ≤ γ * C)
     (blueRoom : (D + D^2) * k ≤ t)
     (leftRoom : let J := (D + 1) * k; 2 * (2 * (16 * J^2))^2 * ((D + D^2) * k) ≤ t)
     (rightRoom : let J := (D + 1) * k;
-      (2 * (2 * (16 * J^2)) * ((D + D^2) * k)) * 2^(2 * (2 * (16 * J^2)) * ((D + D^2) * k)) < t)
+      (2 * (2 * (16 * J^2)) * ((D + D^2) * k)) * 2^(2 * (2 * (16 * J^2)) * ((D + D^2) * k)) < t) :
+    ∃ β : ℝ, 0 < β ∧ MonoCertificate C D k γ β :=
+  SteinerCanonicalLayerMonoEvent.whp_eventMass C D k t C0 hD hk ht γ hγ
+    ramseyRoom blueRoom leftRoom rightRoom
+
+/-- Join an existing monochromatic certificate with adaptive-width densification. -/
+theorem whp_of_mono {S : Type*} {l : Filter S} (n z : S → ℕ)
+    (selected : ∀ a, Finset (Finset (Fin (n a)))) {C D k : ℕ} (C2 : 2 ≤ C)
+    {K δ δbudget η γ β βCut μCut : ℝ} (K0 : 0 ≤ K) (δ1 : δ < 1 / 10)
+    (δbudgetHalf : δbudget < 1 / 2)
+    (R : ∀ a, Reindexed (selected a) C (z a) δbudget η)
+    (grow : Tendsto n l atTop)
+    (upper : ∀ᶠ a in l, (z a : ℝ) ≤ K * (n a : ℝ)^(1/2+δ : ℝ))
+    (hβCut : 0 < βCut) (hμCut : 0 < μCut) (mono : MonoCertificate C D k γ β)
     (lossRoom : ∀ᶠ a in l, 4 * (⌈η * (n a : ℝ)⌉₊ : ℝ) ≤ γ * (n a : ℝ)) :
-    ∃ β : ℝ, 0 < β ∧ Tendsto (fun a =>
+    Tendsto (fun a =>
       letI := Classical.decEq (Fin (z a) × Finset (Finset (Fin (n a))))
       eventMass (R a).packing.activations (rate (n a))
         (fun A => ¬Good (R a) γ β βCut μCut D k A)) l (𝓝 0) := by
   have C0 : 0 < C := by omega
-  obtain ⟨β, hβ, mono⟩ := SteinerCanonicalLayerMonoEvent.whp_eventMass C D k t C0 hD hk ht
-    γ hγ ramseyRoom blueRoom leftRoom rightRoom
-  refine ⟨β, hβ, ?_⟩
   have monoTail : ∀ᶠ a in l, eventMass (R a).packing.activations (rate (n a))
       (fun A => ¬SteinerCanonicalLayerMonoEvent.Good (R a).M γ β D k A) ≤
         (z a : ℝ) * Real.exp (-(n a : ℝ)) := by
@@ -127,6 +141,31 @@ theorem whp {S : Type*} {l : Filter S} (n z : S → ℕ)
     letI := dec
     eventMass (R a).packing.activations (rate (n a))
       (fun A => ¬Good (R a) γ β βCut μCut D k A)) (Subsingleton.elim _ _)
+
+/-- This joint event can be passed as the `mono` predicate of the host selector. -/
+theorem whp {S : Type*} {l : Filter S} (n z : S → ℕ)
+    (selected : ∀ a, Finset (Finset (Fin (n a)))) {C D k t : ℕ}
+    (C2 : 2 ≤ C) (hD : 0 < D) (hk : 0 < k) (ht : 0 < t)
+    {K δ δbudget η γ βCut μCut : ℝ} (K0 : 0 ≤ K) (δ1 : δ < 1 / 10) (δbudgetHalf : δbudget < 1 / 2)
+    (R : ∀ a, Reindexed (selected a) C (z a) δbudget η)
+    (grow : Tendsto n l atTop)
+    (upper : ∀ᶠ a in l, (z a : ℝ) ≤ K * (n a : ℝ)^(1/2+δ : ℝ))
+    (hγ : 0 < γ) (hβCut : 0 < βCut) (hμCut : 0 < μCut)
+    (ramseyRoom : 4 * ((t + t).choose t : ℝ) ≤ γ * C)
+    (blueRoom : (D + D^2) * k ≤ t)
+    (leftRoom : let J := (D + 1) * k; 2 * (2 * (16 * J^2))^2 * ((D + D^2) * k) ≤ t)
+    (rightRoom : let J := (D + 1) * k;
+      (2 * (2 * (16 * J^2)) * ((D + D^2) * k)) * 2^(2 * (2 * (16 * J^2)) * ((D + D^2) * k)) < t)
+    (lossRoom : ∀ᶠ a in l, 4 * (⌈η * (n a : ℝ)⌉₊ : ℝ) ≤ γ * (n a : ℝ)) :
+    ∃ β : ℝ, 0 < β ∧ Tendsto (fun a =>
+      letI := Classical.decEq (Fin (z a) × Finset (Finset (Fin (n a))))
+      eventMass (R a).packing.activations (rate (n a))
+        (fun A => ¬Good (R a) γ β βCut μCut D k A)) l (𝓝 0) := by
+  have C0 : 0 < C := by omega
+  obtain ⟨β, hβ, mono⟩ := exists_mono_certificate C D k t C0 hD hk ht
+    hγ ramseyRoom blueRoom leftRoom rightRoom
+  exact ⟨β, hβ, whp_of_mono n z selected C2 K0 δ1 δbudgetHalf R grow upper
+    hβCut hμCut mono lossRoom⟩
 
 /-- The original rounded tag count satisfies the general upper bound. -/
 theorem tagged_whp {S : Type*} {l : Filter S} (n z : S → ℕ)
