@@ -1,3 +1,4 @@
+import notes.Erdos559.SteinerRichMatchingLayer
 import notes.Erdos559.SteinerDensifierAlignment
 import notes.Erdos559.SteinerRegularSupports
 import notes.Erdos559.SteinerSampledCliqueMono
@@ -88,3 +89,8 @@ import notes.Erdos559.SteinerConditionalLaw
 #print axioms SteinerAlignmentRates.claim6
 #print axioms SteinerRegularSupports.good_nonempty
 #print axioms SteinerDensifierAlignment.aligned_cells
+#print axioms SteinerRichMatchingLayer.rich_count
+#print axioms SteinerRichMatchingLayer.packingSize_bounds
+#print axioms SteinerRichMatchingLayer.alternative
+#print axioms SteinerRichMatchingLayer.trim_of_mass
+#print axioms SteinerRichMatchingLayer.matching_majority

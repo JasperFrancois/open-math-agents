@@ -62,3 +62,8 @@
 'SteinerAlignmentRates.claim6' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerRegularSupports.good_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerDensifierAlignment.aligned_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerRichMatchingLayer.rich_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerRichMatchingLayer.packingSize_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerRichMatchingLayer.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerRichMatchingLayer.trim_of_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerRichMatchingLayer.matching_majority' depends on axioms: [propext, Classical.choice, Quot.sound]
