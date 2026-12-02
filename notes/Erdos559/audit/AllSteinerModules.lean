@@ -1,3 +1,5 @@
+import notes.Erdos559.SteinerCycleDecomposition
+import notes.Erdos559.SteinerCycleBudget
 import notes.Erdos559.SteinerCycleReserve
 import notes.Erdos559.SteinerCycleColors
 import notes.Erdos559.SteinerDensifierRegularCells
@@ -122,3 +124,28 @@ import notes.Erdos559.SteinerConditionalLaw
 #print axioms SteinerCycleColors.square_degree
 #print axioms SteinerCycleColors.greedy
 #print axioms SteinerCycleColors.ten
+#print axioms SteinerReserveTail.upper_from_mean_bound
+#print axioms SteinerReserveTail.all_cuts
+#print axioms SteinerReserveGraph.orientations_le_two
+#print axioms SteinerReserveGraph.total_le
+#print axioms SteinerReserveGraph.cut_tail
+#print axioms SteinerReserveGraph.failure_mass
+#print axioms SteinerReserveGraph.padded_cut
+#print axioms SteinerReserveGraph.reserve_bound
+#print axioms SteinerCycleEmbedding.candidates_unattached
+#print axioms SteinerCycleEmbedding.candidates_attached
+#print axioms SteinerCycleEmbedding.anchor_fiber
+#print axioms SteinerCycleEmbedding.extend
+#print axioms SteinerCycleEmbedding.contained_of_valid
+#print axioms SteinerCyclePlacement.occupied_mono
+#print axioms SteinerCyclePlacement.free_in_cell
+#print axioms SteinerCyclePlacement.reserve_use
+#print axioms SteinerCyclePlacement.step
+#print axioms SteinerCyclePlacement.embed_levels
+#print axioms SteinerCyclePlacement.rounded_budget
+#print axioms SteinerCyclePlacement.primary_room
+#print axioms SteinerCycleDecomposition.two_inside
+#print axioms SteinerCycleDecomposition.unique_outside
+#print axioms SteinerCycleDecomposition.maximal_family
+#print axioms SteinerCycleDecomposition.ordered
+#print axioms SteinerCycleDecomposition.from_core_and_cycles
