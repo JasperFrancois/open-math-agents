@@ -293,3 +293,20 @@ lake env lean -j 1 --root="$NOTES_ROOT" "$NOTES_ROOT/notes/Erdos559/audit/FixedC
 Lean 4.33.1 verified the early choice of the monochromatic target fraction and its use by the canonical selector. The monochromatic threshold, compatible-draw threshold, layer upper-cut threshold and matching loss are chosen independently. The selector preserves the same preselected base and adapts to its realised region width.
 
 The base thinning estimate also holds at the exact real width used by both extraction branches. These are individually checked modules. The aggregate audit has yet to run.
+ 
+## Full proof of the cubic Ramsey host statement
+
+Lean 4.33.1 verified SteinerConcreteAffineHosts.cubic_hosts. The separate exact-target audit verifies it against the H1 definition from the locally staged R3 reduction. The closure uses only propext, Classical.choice and Quot.sound. The host construction uses one sampled base and one canonical activation for both colour arguments.
+
+Build the early monochromatic and exact-width modules above before the four new modules. The existing pinned dependencies include the accepted Erdős #19 colouring proof and Brennan McEachran's sparse regularity and tree modules at the commits documented above.
+
+~~~bash
+for module in SteinerHostParameterChoices SteinerAssembleAffine SteinerConcreteNumerics SteinerConcreteFinal; do
+  lake env lean -j 1 --root="$NOTES_ROOT" -o "$NOTES_OUT/notes/Erdos559/$module.olean" \
+    "$NOTES_ROOT/notes/Erdos559/$module.lean" || exit 1
+done
+# Compile OMAReductions.R_Erdos559_erdos_559_variants_draganic_petrova_R3 first.
+lake env lean -j 1 --root="$NOTES_ROOT" "$NOTES_ROOT/notes/Erdos559/audit/ExactR3H1.lean"
+~~~
+
+The upstream step checker requires the exact parent on main and a standalone proof file under its 512 KiB limit. This branch carries the checked modular source and the precise statement audit.
