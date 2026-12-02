@@ -1,3 +1,5 @@
+import notes.Erdos559.SteinerAnchoredPath
+import notes.Erdos559.SteinerCandidateBankSplit
 import notes.Erdos559.SteinerCoreUniversal
 import notes.Erdos559.SteinerCoreCell
 import notes.Erdos559.SteinerCycleCandidates
@@ -190,3 +192,34 @@ import notes.Erdos559.SteinerConditionalLaw
 #print axioms SteinerLayeringTree.blowup_neighbor
 #print axioms SteinerLayeringTree.universal_in_cell
 #print axioms SteinerLayeringTree.start_from_universal
+#print axioms SteinerBernoulliMarkers.event_not
+#print axioms SteinerBernoulliMarkers.marked_restrict
+#print axioms SteinerBernoulliMarkers.point_law
+#print axioms SteinerBernoulliMarkers.point_constant
+#print axioms SteinerBernoulliMarkers.event_constant
+#print axioms SteinerCommonNeighborhoods.outside_card
+#print axioms SteinerCommonNeighborhoods.row_pairwise
+#print axioms SteinerCommonNeighborhoods.hit_law
+#print axioms SteinerCommonNeighborhoods.covered_law
+#print axioms SteinerCommonNeighborhoods.mean_bounds
+#print axioms SteinerCommonNeighborhoods.total_vs_covered
+#print axioms SteinerCommonNeighborhoods.family_tail
+#print axioms SteinerCommonNeighborhoods.count_exponential
+#print axioms SteinerCommonNeighborhoods.uniform_failure
+#print axioms SteinerAnchorPacking.disjoint_subfamily
+#print axioms SteinerAnchorPacking.occupied_bound
+#print axioms SteinerCommonNeighborhoods.overflow_size
+#print axioms SteinerCommonNeighborhoods.overflow_below
+#print axioms SteinerEmbeddingBanks.pair_incidence
+#print axioms SteinerEmbeddingBanks.bank_bounds
+#print axioms SteinerEmbeddingBanks.unused_of_one
+#print axioms SteinerEmbeddingBanks.geometric_budgets
+#print axioms SteinerGreedyPath.State.exhausted_in_bank
+#print axioms SteinerGreedyPath.advance
+#print axioms SteinerGreedyPath.contained_of_last_empty
+#print axioms SteinerGreedyPath.stitch_cycle
+#print axioms SteinerCandidateBankSplit.candidate_law
+#print axioms SteinerCandidateBankSplit.simultaneous
+#print axioms SteinerCandidateBankSplit.balanced
+#print axioms SteinerCandidateBankSplit.split_neighborhoods
+#print axioms SteinerEmbeddingBanks.anchored_path
