@@ -48,13 +48,14 @@ private theorem capped_sum {ι : Type*} (S H : Finset ι) (sub : H ⊆ S) (f : �
     rw [Finset.sum_add_distrib, ← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.inter_eq_right.mpr sub]
     simp
 
-/-- At most `8s-1` rows can have blue degree at least one quarter of the
-right side when that side is larger than `8s 2^(8s)`. -/
-theorem few_blue_rows (R : α → β → Prop) (X : Finset α) (Y : Finset β) (s : ℕ) (hs : 0 < s)
-    (wide : 8*s*2^(8*s) < Y.card) (free : NoBlueBiclique R X Y s) :
-    (X.filter fun x => Y.card ≤ 4*(Y.filter fun y => ¬ R x y).card).card < 8*s := by
-  let rows := X.filter fun x => Y.card ≤ 4*(Y.filter fun y => ¬R x y).card
-  change rows.card < 8*s
+/-- A fixed positive blue-degree fraction is possible in only a bounded
+number of rows when the right side is large and no blue biclique exists. -/
+theorem few_blue_rows_scaled (R : α → β → Prop) (X : Finset α) (Y : Finset β)
+    (q s : ℕ) (hq : 0 < q) (hs : 0 < s)
+    (wide : (2*q*s)*2^((2*q*s)) < Y.card) (free : NoBlueBiclique R X Y s) :
+    (X.filter fun x => Y.card ≤ q*(Y.filter fun y => ¬ R x y).card).card < (2*q*s) := by
+  let rows := X.filter fun x => Y.card ≤ q*(Y.filter fun y => ¬R x y).card
+  change rows.card < (2*q*s)
   by_contra! many
   obtain ⟨W,hw,cardW⟩ := Finset.exists_subset_card_eq many
   have wx : W ⊆ X := hw.trans (Finset.filter_subset ..)
@@ -74,19 +75,19 @@ theorem few_blue_rows (R : α → β → Prop) (X : Finset α) (Y : Finset β) (
     obtain ⟨P,hP,psz⟩ := Finset.exists_subset_card_eq hy
     exact Finset.mem_biUnion.mpr ⟨P,Finset.mem_powersetCard.mpr ⟨hP.trans (Finset.filter_subset ..),psz⟩,
       Finset.mem_filter.mpr ⟨yY,fun x hx => (Finset.mem_filter.mp (hP hx)).2⟩⟩
-  have cardH : H.card ≤ 2^(8*s)*s := calc
+  have cardH : H.card ≤ 2^((2*q*s))*s := calc
     _ ≤ _ := Finset.card_le_card cov
     _ ≤ (W.powersetCard s).card*s := Finset.card_biUnion_le_card_mul _ _ _ commonSmall
     _ ≤ _ := by
       rw [Finset.card_powersetCard,cardW]
       exact Nat.mul_le_mul_right _ (Nat.choose_le_two_pow _ _)
-  have total : W.card*Y.card ≤ 4*(∑ y∈Y,(col y).card) := calc
+  have total : W.card*Y.card ≤ q*(∑ y∈Y,(col y).card) := calc
     _ = ∑ _x ∈ W,Y.card := by simp
-    _ ≤ ∑ x ∈ W,4*(Y.filter fun y => ¬R x y).card :=
+    _ ≤ ∑ x ∈ W,q*(Y.filter fun y => ¬R x y).card :=
       Finset.sum_le_sum fun x hx => (Finset.mem_filter.mp (hw hx)).2
     _ = _ := by
       rw [← Finset.mul_sum]
-      apply congrArg (4*·)
+      apply congrArg (q*·)
       simp only [col,Finset.card_filter]
       rw [Finset.sum_comm]
   have upper : (∑ y∈Y,(col y).card) ≤ Y.card*s + H.card*W.card := by
@@ -96,9 +97,52 @@ theorem few_blue_rows (R : α → β → Prop) (X : Finset α) (Y : Finset β) (
     · intro y _
       exact Finset.card_filter_le ..
   rw [cardW] at total upper
-  have hslots := Nat.mul_le_mul_right (8*s) cardH
-  have margin := Nat.mul_lt_mul_of_pos_left wide (by omega : 0 < 4*s)
-  nlinarith only [total,upper,hslots,margin]
+  have pivot : (q*s)*Y.card ≤ (q*s)*(2*q*H.card) := by
+    have := total.trans (Nat.mul_le_mul_left q upper)
+    nlinarith only [this]
+  have low := Nat.le_of_mul_le_mul_left pivot (Nat.mul_pos hq hs)
+  have high : 2*q*H.card ≤ (2*q*s)*2^(2*q*s) := calc
+    _ ≤ (2*q)*(2^(2*q*s)*s) := Nat.mul_le_mul_left _ cardH
+    _ = _ := by ring
+  exact (not_le_of_gt wide) (low.trans high)
+
+/-- At most `8s-1` rows can have blue degree at least one quarter of the
+right side when that side is larger than `8s 2^(8s)`. -/
+theorem few_blue_rows (R : α → β → Prop) (X : Finset α) (Y : Finset β) (s : ℕ) (hs : 0 < s)
+    (wide : 8*s*2^(8*s) < Y.card) (free : NoBlueBiclique R X Y s) :
+    (X.filter fun x => Y.card ≤ 4*(Y.filter fun y => ¬ R x y).card).card < 8*s :=
+  few_blue_rows_scaled R X Y 4 s (by decide) hs wide free
+
+/-- For sufficiently large sides, an excluded blue biclique forces an
+arbitrarily small fixed fraction of missing edges. The threshold is finite
+and depends only on the chosen fraction and the biclique size. -/
+theorem few_missing_pairs (R : α → β → Prop) (X : Finset α) (Y : Finset β)
+    (q s : ℕ) (hq : 0 < q) (hs : 0 < s)
+    (leftSize : 2*(2*q)^2*s ≤ X.card)
+    (rightSize : (2*(2*q)*s)*2^(2*(2*q)*s) < Y.card)
+    (free : NoBlueBiclique R X Y s) :
+    q*(Rel.interedges (fun x y => ¬ R x y) X Y).card ≤ X.card*Y.card := by
+  let deg (x : α) := (Y.filter fun y => ¬R x y).card
+  let H := X.filter fun x => Y.card ≤ (2*q)*deg x
+  have rare : H.card < 2*(2*q)*s :=
+    few_blue_rows_scaled R X Y (2*q) s (by positivity) hs rightSize free
+  have cap : (∑ x∈X,(2*q)*deg x) ≤ X.card*Y.card + H.card*((2*q)*Y.card) := by
+    apply capped_sum X H (Finset.filter_subset ..) (fun x => (2*q)*deg x)
+    · intro x hx h
+      exact Nat.le_of_not_ge fun h₁ => h (Finset.mem_filter.mpr ⟨hx,h₁⟩)
+    · intro x _
+      exact Nat.mul_le_mul_left _ (Finset.card_filter_le ..)
+  have hrows : (2*q)*H.card ≤ X.card := calc
+    _ ≤ (2*q)*(2*(2*q)*s) := Nat.mul_le_mul_left _ rare.le
+    _ = 2*(2*q)^2*s := by ring
+    _ ≤ _ := leftSize
+  have hc : H.card*((2*q)*Y.card) ≤ X.card*Y.card := calc
+    _ = ((2*q)*H.card)*Y.card := by ring
+    _ ≤ _ := Nat.mul_le_mul_right _ hrows
+  have sum : (Rel.interedges (fun x y => ¬R x y) X Y).card = ∑ x∈X,deg x := by
+    simp only [Rel.interedges,deg,Finset.card_filter,Finset.sum_product]
+  rw [← Finset.mul_sum,←sum,Nat.mul_assoc, two_mul] at cap
+  omega
 
 theorem red_half_asymmetric (R : α → β → Prop) (X : Finset α) (Y : Finset β) (s : ℕ)
     (hs : 0 < s) (leftSize : 32*s ≤ X.card) (rightSize : 8*s*2^(8*s) < Y.card)

@@ -38,3 +38,6 @@
 'SteinerLayerRegularityTransfer.lemma523' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerCommonMatches.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SteinerMultipartiteCube.contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerBicliqueDensity.few_missing_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerDenseTransfer.contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerRedCubeLift.contains' depends on axioms: [propext, Classical.choice, Quot.sound]

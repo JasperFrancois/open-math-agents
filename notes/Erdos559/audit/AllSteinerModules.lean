@@ -1,3 +1,4 @@
+import notes.Erdos559.SteinerRedCubeLift
 import notes.Erdos559.SteinerMultipartiteCube
 import notes.Erdos559.SteinerObservedActivations
 import notes.Erdos559.SteinerLayerRegularityTransfer
@@ -58,3 +59,6 @@ import notes.Erdos559.SteinerConditionalLaw
 #print axioms SteinerLayerRegularityTransfer.lemma523
 #print axioms SteinerCommonMatches.simultaneous
 #print axioms SteinerMultipartiteCube.contains
+#print axioms SteinerBicliqueDensity.few_missing_pairs
+#print axioms SteinerDenseTransfer.contains
+#print axioms SteinerRedCubeLift.contains
